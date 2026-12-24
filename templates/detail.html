@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_makro.html" import ikon, gbr, lencana, nomor, kosong %}{% block judul %}{{ k.nama }}{% endblock %}{% block konten %}
+<div class="blok"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('data') }}">{{ ikon('arrow-left') }} Kembali ke data harga</a></div>
+{% set b = riwayat[0][1] %}<div class="kepala"><div class="judul-kom">{{ gbr(k.nama, 'gbr gbr-besar') }}<div><h1>{{ k.nama }}</h1><p>Pengamatan terakhir {{ riwayat[0][0]|tgl }}{% if k.satuan != '–' %}, per {{ k.satuan }}{% endif %}.</p></div></div>{{ lencana(b.status) }}</div>
+<section class="ringkas">{% for l,v in [('Harga terakhir',b.harga|rp),('Sebelumnya',b.sebelum|rp),('Perubahan',b.delta|rp(true)),('Persentase',b.persen|pct),('Status',b.status)] %}<div><span>{{ l }}</span><strong>{{ v }}</strong></div>{% endfor %}</section>
+{% include "_grafik.html" %}
+<section class="panel"><h2>Riwayat harga</h2><div class="gulir tinggi gulir-riwayat"><table class="gerak kartu-ponsel baris3"><thead><tr><th>Tanggal</th><th>Harga</th><th>Perubahan</th><th>Persentase</th></tr></thead><tbody>{% for t,r in riwayat %}<tr><td data-l="Tanggal">{{ t|tgl }}</td><td data-l="Harga">{{ r.harga|rp }}</td><td data-l="Perubahan">{{ r.delta|rp(true) }}</td><td data-l="Persentase">{{ r.persen|pct }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}{% block skrip %}<script src="{{ aset('vendor/chart.umd.js') }}"></script><script>grafik({{ grafik|tojson }})</script>{% endblock %}

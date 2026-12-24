@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_makro.html" import ikon, gbr, lencana, nomor, kosong %}{% block judul %}Data Harga{% endblock %}{% block konten %}
+<div class="kepala"><div><h1>Data Harga Komoditas</h1></div>
+<a class="btn btn-outline-primary" href="{{ url_for('histori',q=arg.q) }}">{{ ikon('download') }} Riwayat dan ekspor</a></div>
+<form class="panel filter" id="saring-data" role="search" data-rangka="#hasil">
+<label>Cari komoditas<input type="search" id="cari" name="q" class="form-control" value="{{ arg.q }}" placeholder="Contoh: beras"></label>
+<label>Tanggal<input type="date" name="tgl" class="form-control" data-kirim value="{{ diminta or t or '' }}"></label>
+<label>Status<select name="status" class="form-select" data-kirim><option value="">Semua</option>{% for s in ['Siaga','Waspada','Aman','Belum'] %}<option {{ 'selected' if arg.status==s }}>{{ s }}</option>{% endfor %}</select></label>
+<label>Urutkan<select name="urut" class="form-select" data-kirim>{% for k,v in pilihan.items() %}<option value="{{ k }}" {{ 'selected' if arg.urut==k }}>{{ v[0] }}</option>{% endfor %}</select></label>
+<div class="aksi"><button class="btn btn-primary">{{ ikon('search') }}Cari</button><a class="btn btn-light" href="{{ url_for('data') }}">Reset</a></div></form>
+<p class="catatan" aria-live="polite">{{ jumlah }} komoditas{% if t %} pada {{ t|tgl }}{% endif %}</p>
+<div id="hasil">{% if not baris %}{% call kosong('Filter tidak menghasilkan data', 'Coba kata kunci atau tanggal lain.', 'search') %}<a class="btn btn-outline-primary" href="{{ url_for('data') }}">Hapus semua filter</a>{% endcall %}{% else %}
+<div class="panel rapat tinggi"><table class="gerak daftar-harga kartu-ponsel"><thead><tr><th>Komoditas</th><th>No</th><th>Harga terbaru</th><th>Perubahan</th><th>Persentase</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+{% for b in baris %}{% set w = 'merah' if b.delta and b.delta>0 else 'hijau' if b.delta and b.delta<0 else '' %}
+<tr><td data-l="Komoditas"><span class="nama-kom">{{ gbr(b.nama) }}{{ b.nama }}</span></td><td data-l="No" class="lewati">{{ (hal-1)*15+loop.index }}</td><td data-l="Harga terbaru">{{ b.harga|rp }}{% if b.satuan != '–' %} / {{ b.satuan }}{% endif %}</td><td data-l="Perubahan" class="{{ w }}">{{ b.delta|rp(true) }}</td><td data-l="Persentase" class="{{ w }}">{% if w %}{{ ikon('arrow-up' if b.delta>0 else 'arrow-down') }} {% endif %}{{ b.persen|pct }}</td><td data-l="Status">{{ lencana(b.status) }}</td><td data-l="Detail"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('detail',kid=b.id) }}" aria-label="Lihat detail {{ b.nama }}">Lihat</a></td></tr>{% endfor %}</tbody></table></div>
+{{ nomor('data', hal, n, arg) }}{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+/* Design tokens PRISMA: satu-satunya tempat nilai warna, huruf, jarak, dan gerak ditentukan.
+   Warna diturunkan dari logo: biru #0093DD, jingga #EB891B, hijau #68B92E (logo BPS). */
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Source Sans 3';src:url(../fonts/sourcesans.woff2) format('woff2');font-weight:200 900;font-display:swap}
+:root{
+  /* warna utama, sekunder, aksen (aksen hanya untuk penanda merek, bukan status) */
+  --primer:#043651;--sekunder:#0A7DBB;--aksen:#E87F0F;--aksen-muda:#FFF0E0;
+  /* latar, permukaan, garis */
+  --latar:#F6F7F9;--permukaan:#FFFFFF;--permukaan-2:#F0F2F6;--sorot:#EBF7FE;--garis:#E4E7EE;--garis-sedang:#CDD3DF;--garis-kuat:#8490A6;
+  /* teks */
+  --teks:#162E3B;--teks-2:#526079;--teks-balik:#FFFFFF;--teks-balik-2:#B7D1DF;
+  /* status: warna isi, dan versi gelap untuk teks (kontras AA) */
+  --sukses:#68B92E;--sukses-teks:#3B7416;--waspada:#B7860B;--waspada-teks:#775600;--bahaya:#C4372F;--bahaya-teks:#A62B24;--info:#0A7DBB;--info-teks:#086597;
+  /* huruf: judul & angka besar, lalu teks & tabel */
+  --huruf-judul:'Plus Jakarta Sans',system-ui,sans-serif;
+  --huruf:'Source Sans 3',system-ui,sans-serif;
+  --t-xs:.8125rem;--t-s:.9rem;--t-m:1rem;--t-l:1.125rem;--t-xl:1.375rem;--t-2xl:clamp(1.55rem,2.4vw,1.875rem);
+  --t-angka:1.625rem;--t-angka-l:2.5rem;--t-hero:clamp(2.1rem,4.2vw,3.35rem);
+  /* jarak, sudut, bayangan */
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:72px;
+  --r1:6px;--r2:8px;--r3:12px;--bayang-1:0 2px 12px #0436510f;--bayang-2:0 16px 40px #04365129;
+  /* gerak: interaksi cepat, transisi, pemunculan bagian */
+  --cepat:160ms;--sedang:260ms;--lambat:450ms;--ease:cubic-bezier(.2,.7,.3,1);
+  --sisi:232px;
+}
+/* warna status sebagai variabel lokal */
+.Aman,.sukses{--w:var(--sukses);--wt:var(--sukses-teks)}
+.Waspada,.waspada{--w:var(--waspada);--wt:var(--waspada-teks)}
+.Siaga,.bahaya{--w:var(--bahaya);--wt:var(--bahaya-teks)}
+.info{--w:var(--info);--wt:var(--info-teks)}
+.Belum{--w:var(--garis-kuat);--wt:var(--teks-2)}
+
+/* Layar besar: seluruh tampilan diperbesar proporsional agar monitor terlihat seperti di laptop.
+   Syarat tinggi mencegah layar ultrawide yang pendek ikut terlalu besar. */
+:root{--z:1}
+html{zoom:var(--z)}
+@media screen and (min-width:1600px) and (min-height:780px){:root{--z:1.1}}
+@media screen and (min-width:1800px) and (min-height:820px){:root{--z:1.25}}
+@media screen and (min-width:2200px) and (min-height:1000px){:root{--z:1.4}}
+@media screen and (min-width:2500px) and (min-height:1150px){:root{--z:1.65}}
+@media screen and (min-width:3000px) and (min-height:1400px){:root{--z:1.95}}
+@media screen and (min-width:3700px) and (min-height:1800px){:root{--z:2.4}}

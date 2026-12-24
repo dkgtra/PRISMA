@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+<!-- Ilustrasi pasar tradisional Gianyar, dibuat khusus untuk PRISMA -->
+<g fill="#0A7DBB"><path d="M36 210V92h10V74h8V58h8V42h8v-14h10v182z"/><path d="M122 210V28h10v14h8v16h8v16h8v18h10v118z"/></g>
+<g fill="#D5934C"><path d="M36 92h44v5H36zM54 58h26v4H54zM122 92h44v5h-44zM122 58h26v4h-26z"/></g>
+<path d="M190 112h240l18 38H172z" fill="#D5934C"/>
+<g fill="#F4E9DC"><path d="M213 112h26l-4 38h-33zM265 112h26l1 38h-33zM317 112h26l5 38h-33zM369 112h26l10 38h-33z"/></g>
+<path d="M172 150c10 12 24 12 35 0 10 12 24 12 34 0 11 12 25 12 35 0 10 12 24 12 34 0 11 12 25 12 35 0 10 12 24 12 34 0 11 12 25 12 35 0 10 12 24 12 34 0" fill="#D5934C"/>
+<path d="M188 158v52M432 158v52" stroke="#8A5720" stroke-width="6"/>
+<rect x="196" y="186" width="228" height="24" fill="#8A5720"/>
+<g><path d="M204 170h52l-6 18h-40z" fill="#C7935B"/><g fill="#C43D35"><circle cx="216" cy="168" r="8"/><circle cx="231" cy="164" r="9"/><circle cx="245" cy="169" r="8"/></g>
+<path d="M266 170h52l-6 18h-40z" fill="#C7935B"/><g fill="#3E9460"><circle cx="278" cy="168" r="9"/><circle cx="293" cy="163" r="10"/><circle cx="307" cy="169" r="8"/></g>
+<path d="M328 170h52l-6 18h-40z" fill="#C7935B"/><g fill="#EBC9A0"><ellipse cx="340" cy="167" rx="7" ry="9"/><ellipse cx="354" cy="164" rx="7" ry="9"/><ellipse cx="368" cy="167" rx="7" ry="9"/></g>
+<path d="M388 162h30l5 26h-40z" fill="#F4E9DC"/></g>
+<path d="M8 210h464" stroke="#D5934C" stroke-width="3"/>
+<path d="M190 82l46-22 38 12 52-34 40 14 52-30" stroke="#6FB2D6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#6FB2D6" stroke-width="3"><circle cx="236" cy="60" r="5"/><circle cx="326" cy="38" r="5"/><circle cx="418" cy="22" r="5"/></g>
+</svg>

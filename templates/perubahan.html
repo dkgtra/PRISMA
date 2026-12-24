@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_makro.html" import ikon, gbr, lencana, nomor, kosong %}{% block judul %}Peringatan Harga{% endblock %}{% block konten %}
+{% set ikon_status = {'Siaga':'exclamation-octagon','Waspada':'exclamation-triangle','Aman':'check-circle','Belum':'question-circle'} %}
+<div class="kepala"><div><h1>Sistem Peringatan Harga</h1><p>{{ t|tgl }}</p></div>
+<form><label>Tanggal pengamatan <input type="date" name="tgl" value="{{ diminta or t or '' }}" class="form-control" data-kirim></label></form></div>
+<div class="tiga">{% for s,ket in [('Siaga','Berubah 3% atau lebih'),('Waspada','Berubah 1% sampai di bawah 3%'),('Aman','Berubah kurang dari 1% atau tetap')] %}
+<a class="panel tingkat {{ s }}" href="{{ url_for('perubahan',tgl=t,kat=s) }}"><span>{{ ikon(ikon_status[s]) }}{{ s }}</span><strong data-hitung="{{ hitung[s] }}">{{ hitung[s] }}</strong><small>{{ ket }}</small></a>{% endfor %}</div>
+<div class="alat"><div id="tab" role="group" aria-label="Saring menurut status">{% for k in ['Semua','Siaga','Waspada','Aman','Dipantau'] %}<button type="button" class="btn btn-sm btn-outline-secondary" data-kat="{{ k }}">{{ k }}</button>{% endfor %}</div>
+<input id="cari" type="search" class="form-control" placeholder="Cari komoditas" aria-label="Cari komoditas">
+<select id="urut" class="form-select" aria-label="Urutkan"><option value="-1">Perubahan terbesar</option><option value="1">Perubahan terkecil</option></select><button id="tampil" class="btn btn-outline-secondary" type="button"></button></div>
+<div class="panel rapat tabel-peringatan">
+<div class="judul-kolom" aria-hidden="true"><span>Komoditas</span><span>Status</span><span>Sebelumnya</span><span>Terbaru</span><span>Perubahan</span><span>Tren harga</span><span></span></div>
+<div id="kartu">{% for b in baris %}
+<article class="{{ b.status }}" data-kat="{{ b.status }}" data-nama="{{ b.nama|lower }}" data-p="{{ b.persen|abs if b.persen is not none else -1 }}">
+<a class="nama-kom" href="{{ url_for('detail',kid=b.id) }}">{{ gbr(b.nama) }}{{ b.nama }}</a>
+<span>{{ lencana(b.status) }}</span>
+<span data-l="Sebelumnya">{{ b.sebelum|rp }}</span>
+<b data-l="Terbaru">{{ b.harga|rp }}</b>
+<span data-l="Perubahan" class="{{ 'merah' if b.delta and b.delta>0 else 'hijau' if b.delta and b.delta<0 }}"><b>{{ b.persen|pct }}</b> <small>{{ b.delta|rp(true) }}</small></span>
+<svg viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label="Tren {{ b.nama }}"><title>{{ b.mins|rp }} – {{ b.maks|rp }}</title><polyline points="{{ b.titik }}" vector-effect="non-scaling-stroke"/></svg>
+<button class="btn btn-sm btn-outline-secondary pin" type="button" data-id="{{ b.id }}"></button></article>{% endfor %}</div></div>
+<div id="nihil" class="panel kosong" hidden>Tidak ada komoditas yang cocok dengan filter ini.</div>
+{% endblock %}{% block skrip %}<script>daftar()</script>{% endblock %}

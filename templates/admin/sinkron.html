@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}{% from "_makro.html" import ikon, peringatan %}{% block judul %}Sinkronisasi Data{% endblock %}{% block konten %}
+<div class="kepala"><div><h1>Sinkronisasi Data</h1><p>Ambil harga terbaru Kabupaten Gianyar dari API SP2KP Kementerian Perdagangan.</p></div></div>
+{% set r = terakhir_log %}
+{% if berjalan %}<div id="pantau" data-status="{{ url_for('admin_status') }}">{{ peringatan('info', 'Sinkronisasi sedang berjalan', 'Halaman ini diperbarui otomatis. Anda boleh berpindah halaman.') }}<div class="proses" role="progressbar" aria-label="Sinkronisasi berjalan"></div></div>
+{% elif meta.status=='berjalan' %}{{ peringatan('waspada', 'Sinkronisasi terakhir terputus', 'Prosesnya tidak selesai dalam 30 menit. Anda bisa menjalankannya lagi.') }}
+{% elif meta.status=='Berhasil' %}{{ peringatan('sukses', 'Data berhasil diperbarui', 'Sinkronisasi terakhir selesai tanpa kegagalan.') }}
+{% elif meta.status and meta.status.startswith('Sebagian') %}{{ peringatan('waspada', meta.status, 'Komoditas lain sudah diperbarui. Coba sinkronkan lagi.') }}
+{% elif meta.status and 'terhubung' in meta.status %}{{ peringatan('bahaya', 'Koneksi ke sumber data belum tersedia.', 'Periksa koneksi internet lalu coba kembali. Data lama tetap tersimpan.') }}
+{% elif meta.status %}{{ peringatan('bahaya', 'Sinkronisasi gagal. Silakan coba kembali.', meta.status) }}
+{% else %}{{ peringatan('info', 'Belum pernah disinkronkan', 'Jalankan sinkronisasi pertama di bawah.') }}{% endif %}
+<div class="dua-admin">
+ <section class="panel"><h2>Ringkasan proses terakhir</h2>
+  <dl class="rincian">
+   <div><dt>Koneksi ke SP2KP</dt><dd>{% if berjalan %}Sedang dipakai{% elif not meta.status or meta.status=='berjalan' %}Belum diketahui{% elif 'terhubung' in meta.status %}Gagal pada proses terakhir{% else %}Tersambung pada proses terakhir{% endif %}</dd></div>
+   <div><dt>Status sinkronisasi</dt><dd>{{ 'Berjalan' if berjalan else 'Terputus' if meta.status=='berjalan' else meta.status or 'Belum ada' }}</dd></div>
+   <div><dt>Terakhir berhasil</dt><dd>{% if meta.terakhir %}{{ meta.terakhir|tgl(true) }}, {{ meta.terakhir[11:16] }}{% else %}–{% endif %}</dd></div>
+   <div><dt>Baris diproses</dt><dd>{{ r.baris|angka if r and r.baris is not none else '–' }}</dd></div>
+   <div><dt>Komoditas diperiksa</dt><dd>{% if r and r.varian is not none %}{{ r.varian }} ({{ r.gagal }} gagal){% else %}–{% endif %}</dd></div>
+   <div><dt>Durasi</dt><dd>{{ '%.0f detik'|format(r.durasi) if r and r.durasi is not none else '–' }}</dd></div></dl>
+  {% if r and r.pesan %}<p class="catatan"><b>Catatan galat:</b> {{ r.pesan }}</p>{% endif %}
+  {% if not r %}<p class="catatan">Rincian jumlah dan durasi tersedia mulai sinkronisasi berikutnya.</p>{% endif %}</section>
+ <section class="panel"><h2>Jalankan sinkronisasi</h2>
+  <form method="post" action="{{ url_for('sinkron') }}" data-konfirmasi="Data pada rentang yang dipilih akan diambil ulang dari SP2KP. Baris dengan tanggal yang sama akan diperbarui." data-judul="Mulai sinkronisasi data?" data-ya="Sinkronisasi Data">
+   <input type="hidden" name="csrf" value="{{ csrf() }}">
+   <fieldset class="pilihan" {{ 'disabled' if berjalan }}><legend>Rentang data</legend>{% for h in rentang %}<label><input type="radio" name="hari" value="{{ h }}" {{ 'checked' if loop.first }}> {{ h }} hari</label>{% endfor %}</fieldset>
+   <p class="catatan">Rentang panjang membutuhkan waktu lebih lama. Untuk pembaruan harian, pilih 30 hari.</p>
+   <button class="btn btn-primary" {{ 'disabled' if berjalan }}>{{ ikon('arrow-repeat') }}{{ 'Menyinkronkan' if berjalan else 'Sinkronisasi Data' }}</button></form></section>
+</div>
+{% endblock %}

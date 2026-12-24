@@ -1,0 +1,47 @@
+/* Panel admin: sisi gelap agar jelas berbeda dari halaman publik. Halaman masuk ada di sini juga. */
+.admin .sisi{background:var(--primer);border-color:var(--primer);color:var(--teks-balik)}
+.admin .sisi .sub,.admin .sisi footer{color:var(--teks-balik-2)}.admin .sisi footer b{color:#fff}
+.admin .sisi nav a{color:var(--teks-balik-2)}
+.admin .sisi nav a:hover{background:#ffffff12;color:#fff}
+.admin .sisi nav a.aktif{background:#ffffff1c;color:#fff}.admin .sisi nav a.aktif .ikon{color:var(--aksen)}
+.admin .sisi .label-menu{margin:var(--s3) 14px var(--s1);font-size:var(--t-xs);color:var(--teks-balik-2)}
+/* Menu diciutkan (tombol, atau otomatis di tablet): label "Situs publik" jadi garis pemisah agar tidak melebarkan menu, ikon sedikit diperbesar */
+.admin.ciut .sisi .label-menu{height:0;margin:8px;overflow:hidden;font-size:0;border-top:1px solid var(--garis)}
+.admin.ciut .sisi nav a .ikon{font-size:1.25rem}
+@media(min-width:769px) and (max-width:1024px){
+ .admin .sisi .label-menu{height:0;margin:8px;overflow:hidden;font-size:0;border-top:1px solid var(--garis)}
+ .admin .sisi nav a .ikon{font-size:1.25rem}
+}
+.pengguna{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-s);font-weight:700}.pengguna .ikon{font-size:var(--t-angka);color:var(--sekunder)}
+
+.dua-admin{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s3);align-items:start;margin-bottom:var(--s3)}
+.dua-admin:has(+#laporan){align-items:stretch}
+.angka-admin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--permukaan);border:1px solid var(--garis);border-radius:var(--r3);margin-bottom:var(--s3)}
+.angka-admin>div{padding:18px 20px;border-right:1px solid var(--garis);min-width:0}.angka-admin>div:last-child{border-right:0}
+.angka-admin span{display:block;font-size:var(--t-xs);font-weight:600;color:var(--teks-2)}
+.angka-admin strong{display:block;font-family:var(--huruf-judul);color:var(--primer);font-size:var(--t-angka);font-weight:700;letter-spacing:-.02em;line-height:1.4;overflow-wrap:anywhere}
+.rincian{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3);margin:0 0 var(--s3)}
+.pilihan{border:0;padding:0;margin:0 0 var(--s3);display:flex;gap:var(--s2);flex-wrap:wrap}.pilihan legend{font-size:var(--t-xs);font-weight:600;color:var(--teks-2);margin-bottom:var(--s2);padding:0}
+.pilihan label{display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 14px;border:1px solid var(--garis-kuat);border-radius:var(--r2);color:var(--teks);cursor:pointer}
+.pilihan label:has(:checked){border-color:var(--primer);background:var(--sorot);box-shadow:inset 0 0 0 1px var(--primer)}
+.proses{height:4px;overflow:hidden;background:var(--sorot);border-radius:4px;margin-bottom:var(--s3)}
+.proses::after{content:"";display:block;width:35%;height:100%;background:var(--sekunder);animation:jalan 1.3s ease-in-out infinite}
+@keyframes jalan{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+
+/* Halaman masuk: dua kolom */
+.hal-masuk{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100vh / var(--z));background:var(--permukaan)}
+.masuk-kiri{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s4);padding:var(--s5);background:var(--primer);color:#fff;min-width:0}
+.masuk-kiri .logo-kotak{align-self:flex-start;background:var(--permukaan);border-radius:10px;padding:6px 10px}.masuk-kiri .logo-kotak img{display:block;width:210px;height:auto}
+.masuk-kiri h2{color:#fff;font-size:var(--t-2xl);line-height:1.25;margin-bottom:var(--s2);max-width:18ch}
+.masuk-kiri p{color:var(--teks-balik-2);max-width:46ch}
+.masuk-kiri .pasar{width:100%;max-width:520px;height:auto;align-self:center}
+.masuk-angka{display:flex;gap:var(--s4);flex-wrap:wrap;border-top:1px solid #ffffff2e;padding-top:var(--s3)}
+.masuk-angka div{border-left:4px solid var(--w,var(--aksen));padding-left:10px}.masuk-angka strong{display:block;font-family:var(--huruf-judul);font-size:var(--t-xl);line-height:1.3}.masuk-angka span{font-size:var(--t-xs);color:var(--teks-balik-2)}
+.masuk-kanan{display:grid;place-items:center;padding:var(--s5) var(--s4)}
+.masuk-kanan form,.masuk-kanan .dalam{width:min(360px,100%)}
+.masuk-kanan form{display:grid;gap:var(--s3);margin-top:var(--s4)}
+.sandi{display:flex;gap:var(--s2)}.sandi .form-control{flex:1;min-width:0}.sandi .btn{width:48px;padding:0;font-size:var(--t-l)}
+
+@media(max-width:1100px){.dua-admin{grid-template-columns:minmax(0,1fr)}.angka-admin{grid-template-columns:repeat(2,minmax(0,1fr))}.angka-admin>div:nth-child(2){border-right:0}.angka-admin>div:nth-child(-n+2){border-bottom:1px solid var(--garis)}}
+@media(max-width:860px){.hal-masuk{grid-template-columns:minmax(0,1fr)}.masuk-kiri{padding:var(--s4) var(--s3);gap:var(--s3)}.masuk-kiri .pasar,.masuk-kiri .masuk-angka{display:none}.masuk-kiri h2{font-size:var(--t-xl)}.masuk-kiri .logo-kotak img{width:160px}.masuk-kanan{place-items:start center;padding:var(--s4) var(--s3)}}
+@media(max-width:768px){.pengguna span{display:none}}

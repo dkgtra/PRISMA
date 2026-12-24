@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}{% from "_makro.html" import ikon, gbr, peringatan, kosong %}{% block judul %}Dashboard Admin{% endblock %}{% block konten %}
+<div class="kepala"><div><h1>Dashboard Admin</h1></div>
+<a class="btn btn-primary" href="{{ url_for('admin_sinkron') }}">{{ ikon('arrow-repeat') }}Kelola sinkronisasi</a></div>
+{% if berjalan %}{{ peringatan('info', 'Sinkronisasi sedang berjalan', 'Buka halaman Sinkronisasi Data untuk mengikuti prosesnya.') }}
+{% elif meta.status and meta.status!='Berhasil' and meta.status!='berjalan' %}{{ peringatan('bahaya', meta.status, 'Data lama tetap tersimpan. Coba sinkronkan kembali.') }}
+{% elif meta.status=='berjalan' %}{{ peringatan('waspada', 'Sinkronisasi terakhir terputus', 'Prosesnya tidak selesai dalam 30 menit. Jalankan sinkronisasi lagi.') }}{% endif %}
+<section class="angka-admin" aria-label="Ringkasan data">
+ <div><span>Komoditas</span><strong data-hitung="{{ komoditas }}">{{ komoditas }}</strong><small>punya data harga</small></div>
+ <div><span>Data harga</span><strong>{{ jumlah_harga|angka }}</strong><small>{% if tanggal %}{{ tanggal|length|angka }} tanggal sejak {{ tanggal[0]|tgl(true) }}{% else %}belum ada{% endif %}</small></div>
+ <div><span>Status sinkronisasi</span><strong>{{ 'Berjalan' if berjalan else 'Terputus' if meta.status=='berjalan' else 'Berhasil' if meta.status=='Berhasil' else 'Perlu dicek' if meta.status else 'Belum ada' }}</strong><small>{{ meta.status if meta.status and meta.status not in ('berjalan','Berhasil') else 'dari proses terakhir' }}</small></div>
+ <div><span>Pembaruan terakhir</span><strong>{{ meta.terakhir|tgl(true) if meta.terakhir else '–' }}</strong><small>{% if meta.terakhir %}pukul {{ meta.terakhir[11:16] }}{% else %}belum pernah berhasil{% endif %}</small></div>
+</section>
+<div class="dua-admin">
+ <section class="panel"><div class="kepala-bagian"><h2>Perlu diperiksa</h2><a href="{{ url_for('admin_komoditas', kondisi='tertinggal') }}">Lihat semua</a></div>
+  {% if not tanggal %}<p class="catatan">Belum ada data. Jalankan sinkronisasi pertama.</p>
+  {% elif not tertinggal %}<p>{{ ikon('check-circle') }} Semua komoditas punya harga pada {{ tanggal[-1]|tgl }}.</p>
+  {% else %}<p class="catatan">{{ tertinggal|length }} komoditas belum punya harga pada {{ tanggal[-1]|tgl }}.</p>
+  {% for k in tertinggal[:6] %}<div class="baris-daftar"><span class="nama-kom">{{ gbr(k.nama) }}<a href="{{ url_for('admin_harga', id=k.id) }}">{{ k.nama }}</a></span><small>terakhir {{ k.akhir|tgl(true) }}</small></div>{% endfor %}{% endif %}</section>
+ <section class="panel"><div class="kepala-bagian"><h2>Aktivitas sinkronisasi</h2><a href="{{ url_for('admin_riwayat') }}">Riwayat</a></div>
+  {% for r in log %}<div class="baris-daftar"><span><b>{{ r.mulai|tgl(true) }}, {{ r.mulai[11:16] }}</b><br><small>{{ r.status if r.status!='berjalan' else ('Berjalan' if berjalan and loop.first else 'Terputus') }}</small></span><small>{{ (r.baris or 0)|angka }} baris</small></div>
+  {% else %}<p class="catatan">Belum ada aktivitas tercatat. Riwayat mulai disimpan sejak sinkronisasi berikutnya.</p>{% endfor %}</section>
+</div>
+<section class="panel" id="laporan"><div class="kepala-bagian"><h2>Laporan bug</h2><a href="{{ url_for('admin_laporan') }}">Riwayat</a></div>
+{% for w,isi,kontak in laporan %}<div class="baris-daftar"><span style="overflow-wrap:anywhere"><b>{{ isi }}</b><br><small>{{ w|tgl(true) }}, {{ w[11:16] }}{% if kontak %}, {{ kontak }}{% endif %}</small></span></div>
+{% else %}<p class="catatan">Belum ada laporan.</p>{% endfor %}</section>
+{% endblock %}

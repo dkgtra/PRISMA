@@ -1,0 +1,54 @@
+/* Halaman beranda */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.landing{background:var(--permukaan);line-height:1.55;overflow-x:hidden}
+.landing a:not(.btn){color:inherit;text-decoration:none}
+.wadah{max-width:1180px;margin:auto;padding-inline:24px}.landing section{padding-block:var(--s6)}
+.landing h1{font-size:var(--t-hero);line-height:1.12;letter-spacing:-.032em}
+.landing h2{font-size:var(--t-2xl);line-height:1.2;margin:0}
+.judul{margin-bottom:28px;max-width:620px}.judul p{color:var(--teks-2);margin-top:var(--s2)}
+
+.kop-situs{position:sticky;top:0;z-index:9;background:var(--permukaan);border-bottom:1px solid transparent;transition:background-color var(--sedang),box-shadow var(--sedang)}
+.kop-situs.gulir-turun{background:var(--permukaan);border-color:var(--garis);box-shadow:var(--bayang-1)}
+.kop-situs .wadah{display:flex;justify-content:space-between;align-items:center;min-height:68px}
+.merek{display:flex;align-items:center;gap:10px}.merek img{width:140px;height:auto;mix-blend-mode:multiply}.merek span{font-size:var(--t-xs);font-weight:700;border-left:2px solid var(--aksen);padding-left:10px;line-height:1.3}
+.kop-situs nav{display:flex;gap:28px;align-items:center;font-size:var(--t-m);font-weight:600}.kop-situs nav a:not(.btn):hover{box-shadow:0 2px 0 var(--aksen)}
+#burger{display:none}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}.hero p{color:var(--teks-2);font-size:var(--t-l);max-width:52ch;margin:18px 0 26px}.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cari-besar{display:flex;align-items:center;gap:var(--s2);border-bottom:2px solid var(--primer);margin:24px 0 10px}
+.cari-besar:focus-within{border-color:var(--aksen)}
+.cari-besar input{flex:1;min-width:0;border:0;background:none;font:inherit;padding:10px 0}
+.panggung{position:relative;background:var(--primer);padding:32px 28px 132px;border-radius:16px}
+.layar{background:var(--permukaan);padding:22px;border-radius:var(--r3)}.kop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.kop span{font-size:var(--t-xs);color:var(--teks-2)}.layar strong{display:block;font-family:var(--huruf-judul);color:var(--primer);font-size:var(--t-angka-l);letter-spacing:-.03em;line-height:1.3}
+.apung{position:absolute;bottom:20px;width:calc(50% - 34px);background:var(--permukaan);padding:12px 14px;border-radius:var(--r2);box-shadow:var(--bayang-2);font-size:var(--t-xs);display:grid}.a1{left:28px}.a2{right:28px}.apung>b{font-family:var(--huruf-judul);color:var(--primer);font-size:var(--t-l)}
+.ubah{display:inline-flex;align-items:center;gap:5px;font-size:var(--t-xs);font-weight:700;color:var(--teks-2)}.ubah.naik{color:var(--bahaya-teks)}.ubah.turun{color:var(--sukses-teks)}
+.spark{width:120px;height:36px;fill:none;stroke:var(--sekunder);stroke-width:2;animation:tarik 1s .3s var(--ease) both}.spark.besar{width:100%;height:100px;margin-top:12px}
+@keyframes tarik{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+.daftar-pantau{border-top:1px solid var(--garis);margin-bottom:24px}
+.daftar-pantau a{display:grid;grid-template-columns:40px 1fr 130px 170px 130px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--garis);transition:background-color var(--cepat),box-shadow var(--cepat)}
+.daftar-pantau a:hover{background:var(--sorot);box-shadow:inset 4px 0 var(--aksen)}.daftar-pantau .nama{display:grid}.daftar-pantau strong{text-align:right;font-family:var(--huruf-judul);color:var(--primer);font-size:var(--t-l);letter-spacing:-.015em}.daftar-pantau .gbr{width:40px;height:40px}
+
+.pita{background:var(--latar)}.pita label{max-width:340px}.pita .grafik{height:360px;background:var(--permukaan);padding:18px;border:1px solid var(--garis);border-radius:var(--r3)}
+.meter{display:flex;gap:3px;height:14px;background:var(--garis)}.meter i{background:var(--w)}
+.status{display:grid;grid-template-columns:repeat(3,1fr)}.status a{padding:22px 22px 22px 0;margin-right:24px;border-bottom:3px solid var(--w);transition:background-color var(--cepat)}.status a:hover{background:var(--latar)}
+.status h3{display:flex;align-items:center;gap:var(--s2)}.status h3 .ikon{color:var(--wt)}.status strong{font-family:var(--huruf-judul);color:var(--primer);font-size:var(--t-angka-l);letter-spacing:-.03em;line-height:1.3;display:block}
+.manfaat{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}.manfaat article{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--garis)}.manfaat article>.ikon{font-size:1.7rem;color:var(--sekunder)}.manfaat p{color:var(--teks-2)}
+.manfaat .pasar{width:100%;height:auto;margin-top:var(--s4);background:var(--primer);border-radius:16px;padding:var(--s3)}
+.percaya{display:flex;gap:40px;align-items:center;margin-bottom:var(--s4)}.landing section.percaya{padding-block:40px}
+.kaki-situs{background:var(--latar);border-top:1px solid var(--garis);font-size:var(--t-s);padding:36px 0}.kaki-situs .wadah{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}.kaki-situs nav{display:flex;flex-direction:column;gap:var(--s2);font-weight:600}.kaki-situs .btn{display:none}
+
+@media(max-width:900px){
+  #burger{display:inline-grid}
+  .kop-situs nav{display:none;position:absolute;inset:100% 0 auto;background:var(--permukaan);flex-direction:column;align-items:stretch;padding:16px 24px;gap:14px;border-bottom:1px solid var(--garis);box-shadow:var(--bayang-1)}
+  .kop-situs nav.buka{display:flex;animation:naik var(--cepat) var(--ease)}
+  .landing section{padding-block:44px}.hero,.manfaat{grid-template-columns:minmax(0,1fr);gap:28px}.status{grid-template-columns:1fr}.status a{margin-right:0}
+  .landing section.percaya{flex-direction:column;align-items:start;gap:16px}
+  .daftar-pantau a{grid-template-columns:36px 1fr auto;gap:4px 12px}.daftar-pantau .gbr{width:36px;height:36px;grid-row:1/3}.daftar-pantau .spark{display:none}.daftar-pantau .ubah{grid-column:2}.daftar-pantau strong{grid-column:3;grid-row:1/3}
+}
+@media(max-width:420px){.wadah{padding-inline:16px}.merek span{display:none}.panggung{padding:16px}.apung{position:static;width:auto;margin-top:10px}.cta .btn{width:100%}}
+
+.landing .faq{max-width:780px}.faq details{border-bottom:1px solid var(--garis);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0;color:var(--teks-2)}
+.penutup{text-align:center}.penutup p{color:var(--teks-2);margin:8px 0 20px}
+.kop-situs .btn,.penutup .btn{min-height:44px}

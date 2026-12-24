@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}{% from "_makro.html" import nomor, kosong %}{% block judul %}Riwayat Bug{% endblock %}{% block konten %}
+<div class="kepala"><div><h1>Riwayat Bug</h1><p>Semua laporan bug dari pengunjung, yang terbaru di atas.</p></div></div>
+{% if not laporan %}{% call kosong('Belum ada laporan', 'Laporan yang dikirim pengunjung akan muncul di sini.', 'clock-history') %}<a class="btn btn-primary" href="{{ url_for('lapor') }}">Buka formulir laporan</a>{% endcall %}{% else %}
+<p class="catatan">{{ jumlah }} laporan tersimpan.</p>
+<div class="panel rapat"><table class="kartu-ponsel tabel-laporan"><thead><tr><th scope="col">Waktu</th><th scope="col" class="kiri">Laporan</th><th scope="col" class="kiri">Kontak pelapor</th></tr></thead><tbody>
+{% for w,isi,kontak in laporan %}<tr><td data-l="Waktu">{{ w|tgl(true) }}, {{ w[11:16] }}</td><td data-l="Laporan" class="kiri isi-laporan">{{ isi }}</td><td data-l="Kontak" class="kiri">{{ kontak or '–' }}</td></tr>{% endfor %}</tbody></table></div>
+{{ nomor('admin_laporan', hal, n, arg) }}{% endif %}
+{% endblock %}

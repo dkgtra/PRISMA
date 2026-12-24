@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "_makro.html" import ikon, gbr, lencana, nomor, kosong %}{% block judul %}Riwayat Harga{% endblock %}{% block konten %}
+<div class="kepala"><div><h1>Riwayat Harga{% if k %}: {{ k.nama }}{% endif %}</h1><p>Harga harian hari kerja{% if k and k.satuan != '–' %}, harga per {{ k.satuan }}{% endif %}.</p></div>
+<div class="kontrol"><a class="btn btn-primary" href="{{ url_for('export',jenis='xlsx',**arg) }}">{{ ikon('file-earmark-excel') }} Ekspor Excel</a><a class="btn btn-outline-primary" href="{{ url_for('export',jenis='csv',**arg) }}">Ekspor CSV</a></div></div>
+<form class="panel filter">
+<label>Komoditas<select class="form-select" name="id"><option value="">Semua komoditas</option>{% for x in item %}<option value="{{ x.id }}" {{ 'selected' if k and x.id==k.id }}>{{ x.nama }}</option>{% endfor %}</select></label>
+<label>Tanggal awal<input type="date" class="form-control" name="awal" value="{{ awal if k else arg.awal }}"></label>
+<label>Tanggal akhir<input type="date" class="form-control" name="akhir" value="{{ akhir if k else arg.akhir }}"></label>
+{% if k %}<label>Urutkan<select name="urut" class="form-select">{% for v,l in [('baru','Terbaru dulu'),('lama','Terlama dulu'),('mahal','Harga tertinggi'),('murah','Harga terendah')] %}<option value="{{ v }}" {{ 'selected' if urut==v }}>{{ l }}</option>{% endfor %}</select></label>
+{% else %}<label>Cari nama<input type="search" class="form-control" name="q" value="{{ arg.q }}"></label>{% endif %}
+<div class="aksi"><button class="btn btn-primary">Terapkan</button><a class="btn btn-light" href="{{ url_for('histori') }}">Reset</a></div></form>
+{% if k %}
+<div class="kontrol blok">{% for l,x in cepat %}<a class="btn btn-sm {{ 'btn-primary' if x==awal else 'btn-outline-primary' }}" href="{{ url_for('histori',id=k.id,awal=x,akhir=akhir) }}">{{ l }}</a>{% endfor %}<a class="btn btn-sm btn-light" href="{{ url_for('detail',kid=k.id) }}">Halaman detail</a></div>
+{% if not kini %}{{ kosong('Tidak ada data pada periode tersebut', 'Pastikan tanggal awal sebelum tanggal akhir.', 'calendar3') }}{% else %}
+<section class="panel blok kartu-luar"><div class="kepala-bagian"><h2>Perbandingan antarperiode</h2></div><div class="gulir"><table class="gerak kartu-ponsel"><thead><tr><th>Periode</th><th>Rentang</th><th>Pengamatan</th><th>Rata-rata</th><th>Terendah</th><th>Tertinggi</th></tr></thead><tbody>
+{% for nama,p in [('Periode dipilih',kini),('Periode sebelumnya',dulu)] %}{% if p %}<tr><td data-l="Periode">{{ nama }}</td><td data-l="Rentang">{{ p.dari|tgl(true) }} sampai {{ p.sampai|tgl(true) }}</td><td data-l="Pengamatan">{{ p.banyak }}</td><td data-l="Rata-rata">{{ p.rata|rp }}</td><td data-l="Terendah">{{ p.mins|rp }}</td><td data-l="Tertinggi">{{ p.maks|rp }}</td></tr>{% endif %}{% endfor %}</tbody></table></div>
+<p class="catatan" style="margin:12px 14px">{% if selisih is none %}Belum ada data sebelum periode ini sebagai pembanding.{% else %}Rata-rata periode dipilih <b>{{ selisih|pct }}</b> dibanding periode sebelumnya.{% endif %}</p></section>
+{% set periode_tetap = true %}{% include "_grafik.html" %}
+<section class="panel kartu-luar"><div class="kepala-bagian"><h2>Catatan harga</h2></div><div class="gulir"><table class="gerak kartu-ponsel"><thead><tr><th>Tanggal</th><th>Harga</th><th>Perubahan</th><th>Persentase</th></tr></thead><tbody>{% for t,r in catatan %}{% set w = 'merah' if r.delta and r.delta>0 else 'hijau' if r.delta and r.delta<0 else '' %}<tr><td data-l="Tanggal">{{ t|tgl }}</td><td data-l="Harga">{{ r.harga|rp }}</td><td data-l="Perubahan" class="{{ w }}">{{ r.delta|rp(true) }}</td><td data-l="Persentase" class="{{ w }}">{{ r.persen|pct }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% else %}
+<p class="catatan">{{ jumlah }} komoditas, {{ total }} tanggal pada periode ini. Pilih satu komoditas untuk melihat grafik.</p>
+{% if nk > 1 %}<nav class="geser-tanggal" aria-label="Geser tanggal">{% for l,ke in [('‹ Tanggal lebih lama', kol-1), ('Tanggal lebih baru ›', kol+1), ('Paling baru »', nk)] %}{% if loop.index==2 %}<strong>{{ kolom[0]|tgl(true) }} – {{ kolom[-1]|tgl(true) }} ({{ kol }} dari {{ nk }})</strong>{% endif %}<a class="btn btn-sm btn-outline-primary{{ ' mati' if ke<1 or ke>nk or ke==kol }}" href="{{ url_for('histori', **dict(arg, kol=ke, hal=hal)) }}">{{ l }}</a>{% endfor %}</nav>{% endif %}
+{% if not baris or not kolom %}{{ kosong('Filter tidak menghasilkan data', 'Ubah filter atau tekan Reset.', 'search') }}{% else %}
+<div class="panel matriks"><table><thead><tr><th rowspan="2" class="no">No</th><th rowspan="2" class="nm">Komoditas</th><th rowspan="2">Satuan</th>{% for t in kolom %}<th colspan="3">{{ t|tgl(true) }}</th>{% endfor %}</tr>
+<tr>{% for t in kolom %}<th>Harga</th><th>Selisih</th><th>Persen</th>{% endfor %}</tr></thead><tbody>{% for x in baris %}
+<tr><td class="no">{{ (hal-1)*15+loop.index }}</td><th class="nm"><a href="{{ url_for('histori',id=x.id) }}">{{ x.nama }}</a></th><td>{{ x.satuan }}</td>{% for s in x.sel %}{% set w = 'merah' if s.delta and s.delta>0 else 'hijau' if s.delta and s.delta<0 else '' %}<td>{{ s.harga|rp }}</td><td class="{{ w }}">{{ s.delta|rp(true) }}</td><td class="{{ w }}">{{ s.persen|pct }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}{% endif %}
+{% if n %}{{ nomor('histori', hal, n, dict(arg, kol=kol)) }}{% endif %}
+{% endblock %}{% block skrip %}{% if k %}<script src="{{ aset('vendor/chart.umd.js') }}"></script><script>grafik({{ grafik|tojson }})</script>{% endif %}{% endblock %}

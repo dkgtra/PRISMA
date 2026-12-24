@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block judul %}Laporan bug{% endblock %}
+{% block konten %}<div class="lapor">
+<section class="panel"><h2>Ada yang tidak berjalan?</h2><p class="lapor-pengantar">Tulis apa yang terjadi. Laporan Anda disimpan dan dibaca oleh admin.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<label for="isi">Masalah yang ditemukan</label>
+<textarea class="form-control" id="isi" name="isi" rows="8" minlength="10" maxlength="1000" required aria-describedby="bantu-isi" placeholder="Contoh: Di halaman Data Harga, saya memilih tanggal 22 Desember 2026 lalu menekan tombol unduh Excel, tetapi berkasnya tidak terunduh. Saya memakai Chrome di ponsel Android.">{{ isi }}</textarea>
+<small id="bantu-isi">Minimal 10 karakter, maksimal 1.000 karakter.</small>
+<label for="kontak">Email atau nomor telepon (opsional)</label>
+<input class="form-control" id="kontak" name="kontak" maxlength="100" value="{{ kontak }}" placeholder="Contoh: nama@email.com atau 081234567890">
+<button class="btn btn-primary" type="submit">Kirim laporan</button></form></section>
+<aside class="panel"><h2>Yang perlu ditulis</h2>
+<ul><li><b>Halaman</b>Di mana masalahnya muncul.</li><li><b>Langkah</b>Apa yang Anda tekan atau isi sebelumnya.</li><li><b>Hasil</b>Apa yang terjadi, dan apa yang seharusnya terjadi.</li><li><b>Perangkat</b>Ponsel atau komputer, serta peramban yang dipakai.</li></ul>
+<p>Lebih mudah lewat email? Kirim ke <a href="mailto:bps5104@bps.go.id">bps5104@bps.go.id</a>.</p></aside>
+</div>{% endblock %}

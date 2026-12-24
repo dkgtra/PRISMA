@@ -1,0 +1,107 @@
+/* Tema visual PRISMA: spektrum prisma (navy, biru, toska, jingga), sudut membulat, gerak.
+   Dimuat terakhir. Hapus tautannya untuk kembali ke tampilan lama. */
+:root{--r1:10px;--r2:14px;--r3:20px;--latar:#F1FAFE;--toska:#3B82A9;
+  --spektrum:linear-gradient(90deg,#0A7DBB,#3B82A9,#E87F0F);
+  --malam:linear-gradient(135deg,#043651,#086292 60%,#0F6F7C);
+  --bayang-1:0 4px 18px #04365112}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+h1,h2{letter-spacing:-.025em;font-weight:750}
+strong,td{font-variant-numeric:tabular-nums}
+
+/* tombol & isian */
+.btn{border-radius:999px;position:relative;overflow:hidden;transition:transform var(--cepat),box-shadow var(--sedang),background-color var(--cepat)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #04365126}
+.btn-primary{background:linear-gradient(115deg,#043651,#0A7DBB 55%,#3B82A9);background-size:180% 100%;border-color:transparent;color:#fff}
+.btn-primary:hover{background-position:100% 0;color:#fff}
+.riak{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;animation:riak .6s ease-out forwards}
+@keyframes riak{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+.form-control,.form-select{border-radius:14px}
+
+/* aplikasi: kepala halaman, kartu, menu */
+.kepala{background:var(--malam);color:#fff;padding:24px 28px;border-radius:24px;position:relative;overflow:hidden;isolation:isolate}
+.kepala::after{content:"";position:absolute;z-index:-1;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(#E87F0F99,transparent 65%);animation:hanyut 9s ease-in-out infinite alternate}
+.kepala h1,.kepala p,.kepala label{color:#fff}
+.kepala .btn:not(.btn-primary){background:var(--permukaan)}
+.panel{border-radius:22px;box-shadow:var(--bayang-1)}
+.ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;background:none;border:0;padding:0;box-shadow:none}
+.ringkas>*{--w:var(--sekunder);background:var(--permukaan);border:1px solid var(--garis);border-radius:18px;padding:16px 18px;box-shadow:inset 0 4px var(--w),var(--bayang-1);transition:transform var(--sedang)}
+.ringkas>:has(.sukses){--w:var(--sukses)}.ringkas>:has(.waspada){--w:var(--waspada)}.ringkas>:has(.bahaya){--w:var(--bahaya)}
+.ringkas>*:hover{transform:translateY(-4px)}
+.sisi nav a{border-radius:999px;transition:background-color var(--cepat),transform var(--cepat)}
+.sisi nav a:hover{transform:translateX(3px)}
+.sisi nav a.aktif,.sisi nav a.aktif .ikon{color:#fff}
+.sisi nav a.aktif{background:linear-gradient(115deg,#0A7DBB,#3B82A9)}
+.sisi nav a.aktif::before{display:none}
+tbody tr{transition:background-color var(--cepat)}tbody tr:hover{background:var(--sorot)}
+.lencana,.roti{border-radius:999px}.alert{border-radius:16px}dialog{border-radius:24px}
+
+/* beranda */
+.landing{background:radial-gradient(700px 420px at 0 0,#0A7DBB17,transparent),radial-gradient(600px 400px at 100% 8%,#E87F0F17,transparent),var(--latar)}
+.landing .kop-situs{background:#D7F0FDe6;backdrop-filter:blur(12px)}
+.kop-situs::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--spektrum);transform-origin:left;transform:scaleX(var(--gulir,0))}
+.cari-besar{border:2px solid var(--garis);border-radius:999px;background:var(--permukaan);padding:4px 4px 4px 18px;box-shadow:var(--bayang-1)}
+.cari-besar .btn{background:var(--aksen);color:#043651;font-weight:700}
+.panggung{background:var(--malam);border-radius:32px;isolation:isolate;overflow:hidden}
+.panggung::before,.panggung::after{content:"";position:absolute;z-index:-1}
+.panggung::before{width:280px;height:280px;right:-80px;top:-100px;border-radius:50%;background:radial-gradient(#E87F0Fcc,transparent 68%);animation:hanyut 8s ease-in-out infinite alternate}
+.panggung::after{width:190px;height:170px;left:-40px;bottom:40px;background:linear-gradient(160deg,#ffffff40,transparent);clip-path:polygon(50% 0,100% 100%,0 100%);animation:putar-prisma 28s linear infinite}
+.layar,.apung{border-radius:22px}
+.apung{animation:apung 5s ease-in-out infinite}.a2{animation-delay:-2.5s}
+
+.ticker{overflow:hidden;background:#043651;color:#fff;font-size:var(--t-s);white-space:nowrap}
+.ticker>div{display:flex;width:max-content;animation:jalan var(--lama,60s) linear infinite}
+.ticker:hover>div{animation-play-state:paused}
+.ticker span{padding:10px 22px;display:flex;gap:10px}.ticker b{color:#FFB76B}
+
+.daftar-pantau{border:0;display:grid;gap:10px}
+.daftar-pantau a{border:1px solid var(--garis);border-radius:20px;background:var(--permukaan);padding:14px 20px;transition:transform var(--sedang),box-shadow var(--sedang)}
+.daftar-pantau a:hover{transform:translateY(-3px);background:var(--permukaan);box-shadow:0 14px 30px #0436511f}
+.pita{background:linear-gradient(160deg,#BDE5FB,#C8EAFC 50%,#DAE8EF)}
+.pita .grafik{border-radius:24px;box-shadow:var(--bayang-1)}
+.meter{border-radius:999px;overflow:hidden}.meter i{transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+.meter.tampil i,html:not(.js) .meter i{transform:none}
+.status{gap:16px}
+.status a{margin:0;padding:22px;border:1px solid var(--garis);border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--w) 14%,var(--permukaan)),var(--permukaan) 70%);transition:transform var(--sedang),box-shadow var(--sedang)}
+.status a:hover{transform:translateY(-6px);box-shadow:var(--bayang-2)}
+.manfaat article{border:1px solid var(--garis);border-radius:20px;background:var(--permukaan);padding:20px;margin-bottom:12px;transition:transform var(--sedang)}
+.manfaat article:hover{transform:translateX(6px)}
+.manfaat article>.ikon{box-sizing:content-box;padding:12px;border-radius:14px;background:var(--sorot)}
+.manfaat .pasar{border-radius:28px;background:var(--malam)}
+.landing section.percaya{padding:32px;border-radius:28px;background:var(--latar)}
+
+@keyframes hanyut{to{transform:translate(-50px,40px) scale(1.2)}}
+@keyframes putar-prisma{to{transform:rotate(360deg)}}
+@keyframes apung{50%{transform:translateY(-8px)}}
+@keyframes jalan{to{transform:translateX(-50%)}}
+@media(max-width:900px){.status a{margin:0}.kepala{padding:18px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .meter i{transform:none}.ticker{overflow-x:auto}}
+
+/* bayangan halus berlapis */
+:root{--bayang-1:0 1px 2px #0436510a,0 8px 24px -10px #04365124;--bayang-2:0 2px 4px #0436510a,0 18px 36px -14px #04365138}
+.atas,.kop-situs.gulir-turun{box-shadow:var(--bayang-1)}
+.panel,.daftar-pantau a,.status a,.manfaat article,.landing section.percaya,.pita .grafik,.manfaat .pasar{box-shadow:var(--bayang-1)}
+.kepala,.panggung,.layar,.apung,.daftar-pantau a:hover,.status a:hover{box-shadow:var(--bayang-2)}
+.sisi nav a.aktif{box-shadow:0 8px 16px -8px #0A7DBBb3}
+.btn:hover{box-shadow:0 8px 16px -8px #0436515c}
+.btn-light:hover,.btn-outline-primary:hover{box-shadow:var(--bayang-1)}
+
+/* ringkasan di bawah grafik */
+.ekstrem{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ekstrem div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:14px 16px;border:1px solid var(--garis);border-radius:16px;background:var(--permukaan);box-shadow:var(--bayang-1)}
+.ekstrem b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--titik);margin-right:8px}
+.ekstrem em{font-style:normal;font-weight:700;font-size:var(--t-xs)}
+.ekstrem em.naik{color:var(--bahaya-teks)}.ekstrem em.turun{color:var(--sukses-teks)}
+.ekstrem span{grid-column:1/-1;color:var(--teks-2);font-variant-numeric:tabular-nums}
+
+/* biru lembut: pengganti permukaan putih agar tidak menyilaukan */
+:root{--latar:#CCEBFC;--permukaan:#E3F4FE;--permukaan-2:#D3EEFD;--sorot:#CAEBFC;
+  --garis:#BFDCEC;--garis-sedang:#A9CEE2;--teks-2:#3F4E6B}
+body,.landing{background-color:var(--latar)}
+.publik .sisi,.publik .atas{background:linear-gradient(180deg,#DBF1FD,#C4E8FC)}
+.form-control,.form-select,.cari-besar{background-color:#F1FAFE}
+.kaki-situs{background:#BDE5FB}
+.landing section.percaya{background:var(--permukaan)}
+img[src*="logo-"]{mix-blend-mode:multiply}
+.admin .merek-sisi img{mix-blend-mode:normal}

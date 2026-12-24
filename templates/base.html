@@ -1,0 +1,31 @@
+{% from "_makro.html" import ikon, remah, peringatan, dialog_konfirmasi %}<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#043651">
+<title>{% block judul %}{% endblock %} | PRISMA Gianyar</title>
+<link rel="icon" href="{{ aset('img/logo-mark.webp') }}">
+<link rel="preload" href="{{ url_for('static',filename='fonts/jakarta.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static',filename='fonts/sourcesans.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link href="{{ aset('css/tokens.css') }}" rel="stylesheet"><link href="{{ aset('css/base.css') }}" rel="stylesheet"><link href="{{ aset('css/app.css') }}" rel="stylesheet"><link href="{{ aset('css/tema.css') }}" rel="stylesheet"><link href="{{ aset('css/estetik.css') }}" rel="stylesheet"></head>
+<body class="publik" data-tanggal='{{ semua|tojson }}' data-ikon="{{ aset('img/ikon.svg') }}">
+<a class="loncat" href="#konten">Langsung ke isi</a>
+<aside class="sisi" id="sisi">
+ <a class="merek-sisi" href="{{ url_for('beranda') }}"><img class="lebar" src="{{ aset('img/logo-ringkas.webp') }}" alt="PRISMA, beranda" width="568" height="157"><img class="mark" src="{{ aset('img/logo-mark.webp') }}" alt="PRISMA, beranda" width="96" height="88"></a>
+ <p class="sub">Statistik &amp; Monitoring Harga</p>
+ <nav aria-label="Menu utama">{% for ep,ik,nama in [('beranda','house','Beranda'),('dashboard','grid-1x2','Dashboard'),('perubahan','exclamation-triangle','Peringatan'),('data','table','Data Harga'),('histori','clock-history','Riwayat'),('analisis','bar-chart-line','Analisis')] %}
+  <a href="{{ url_for(ep) }}" class="{{ 'aktif' if request.endpoint==ep }} {{ 'hanya-lebar' if ep=='beranda' }}" {% if request.endpoint==ep %}aria-current="page"{% endif %}>{{ ikon(ik) }}<span>{{ nama }}</span></a>{% endfor %}</nav>
+ <footer><b>BPS Kabupaten Gianyar</b>Badan Pusat Statistik</footer>
+</aside>
+<div class="isi">
+ <header class="atas"><button id="menu" class="tombol-ikon tombol-menu" type="button" aria-label="Ciutkan atau lebarkan menu" aria-controls="sisi" aria-expanded="true">{{ ikon('list') }}</button>
+  <div class="judul-hal">{{ remah([('Beranda', url_for('beranda')), ('PRISMA Gianyar', None)]) }}<b>{{ self.judul() }}</b></div>
+  <div class="info-grup"><div class="info-data"><span class="titik {{ 'ok' if terbaru }}" aria-hidden="true"></span><small>Data terbaru</small><b>{{ terbaru|tgl(true) if terbaru else 'Belum ada data' }}</b></div>
+  <div class="info-data sembunyi-sedang">{{ ikon('arrow-repeat') }}<small>Sinkronisasi terakhir</small><b>{% if meta.terakhir %}{{ meta.terakhir|tgl(true) }}, {{ meta.terakhir[11:16] }}{% else %}Belum pernah{% endif %}</b></div></div>
+ </header>
+ <main class="utama masuk-hal" id="konten" tabindex="-1">
+  {% if meta.status and meta.status!='Berhasil' %}{% if meta.status=='berjalan' %}{{ peringatan('info', 'Data sedang diperbarui', 'Muat ulang halaman beberapa menit lagi.') }}{% else %}{{ peringatan('waspada', 'Pembaruan data terakhir belum sempurna', 'Data yang tersimpan tetap ditampilkan.') }}{% endif %}{% endif %}
+  {% if diminta and t is defined and diminta != t %}{{ peringatan('info', 'Belum ada data untuk ' ~ (diminta|tgl), ('Yang ditampilkan data ' ~ (t|tgl) ~ '.') if t else 'Pilih tanggal yang lebih baru.') }}{% endif %}
+  {% block konten %}{% endblock %}
+ </main>
+</div>
+<div id="toast" role="status" aria-live="polite" data-pesan='{{ get_flashed_messages(with_categories=true)|tojson }}'></div>
+<script src="{{ aset('js/ui.js') }}"></script><script src="{{ aset('js/app.js') }}"></script>{% block skrip %}{% endblock %}<script src="{{ aset('js/gerak.js') }}" defer></script><script src="{{ aset('vendor/motion.js') }}" defer></script><script src="{{ aset('js/fokus.js') }}" defer></script></body></html>

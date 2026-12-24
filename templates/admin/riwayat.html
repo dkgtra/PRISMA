@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}{% from "_makro.html" import ikon, nomor, kosong %}{% block judul %}Riwayat Sinkronisasi{% endblock %}{% block konten %}
+<div class="kepala"><div><h1>Riwayat Sinkronisasi</h1><p>Catatan setiap proses pengambilan data, termasuk yang dijalankan lewat <code>python sync.py</code>.</p></div></div>
+{% if not log %}{% call kosong('Belum ada riwayat', 'Riwayat mulai dicatat sejak versi ini. Proses sebelumnya tidak tersimpan.', 'clock-history') %}<a class="btn btn-primary" href="{{ url_for('admin_sinkron') }}">Ke halaman sinkronisasi</a>{% endcall %}{% else %}
+<p class="catatan">{{ jumlah }} proses tercatat.</p>
+<div class="panel rapat"><table class="kartu-ponsel"><thead><tr><th scope="col">Waktu mulai</th><th scope="col">Status</th><th scope="col">Rentang</th><th scope="col">Baris</th><th scope="col">Gagal</th><th scope="col">Durasi</th><th scope="col" class="kiri">Pesan</th></tr></thead><tbody>
+{% for r in log %}{% set jenis = 'Aman' if r.status=='Berhasil' else 'Belum' if r.status=='berjalan' else 'Waspada' if r.status.startswith('Sebagian') else 'Siaga' %}
+<tr><td data-l="Waktu mulai">{{ r.mulai|tgl(true) }}, {{ r.mulai[11:16] }}</td><td data-l="Status"><span class="lencana {{ jenis }}">{{ ikon({'Aman':'check-circle','Belum':'arrow-repeat','Waspada':'exclamation-triangle','Siaga':'x-circle'}[jenis]) }}{{ 'Belum selesai' if r.status=='berjalan' else r.status }}</span></td><td data-l="Rentang">{{ r.hari }} hari</td><td data-l="Baris">{{ r.baris|angka if r.baris is not none else '–' }}</td><td data-l="Gagal">{{ r.gagal if r.gagal is not none else '–' }}</td><td data-l="Durasi">{{ '%.0f dtk'|format(r.durasi) if r.durasi is not none else '–' }}</td><td data-l="Pesan" class="kiri">{{ r.pesan or '–' }}</td></tr>{% endfor %}</tbody></table></div>
+{{ nomor('admin_riwayat', hal, n, arg) }}{% endif %}
+{% endblock %}

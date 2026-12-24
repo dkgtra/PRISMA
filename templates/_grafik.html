@@ -1,0 +1,4 @@
+<section class="panel blok" id="bagian-grafik"><div class="kepala-bagian"><div><h2>Tren harga</h2>{% if ket_grafik %}<p class="ket">{{ ket_grafik }}</p>{% endif %}</div><div class="kontrol">
+<label {{ 'hidden' if periode_tetap }}>Dari <input type="date" {{ 'data-semua=1' if periode_tetap }} id="dari" class="form-control"></label><label {{ 'hidden' if periode_tetap }}>Sampai <input type="date" id="sampai" class="form-control"></label>
+<details class="menu-turun" {{ 'hidden' if grafik['item']|length < 2 }}><summary class="btn btn-sm btn-outline-secondary">Bandingkan komoditas</summary><div id="pilihan" class="isi-menu" role="group" aria-label="Pilih hingga 5 komoditas"></div></details></div></div>
+<div class="grafik memuat"><canvas id="tren" role="img" aria-label="Grafik tren harga. Nilai tertinggi dan terendah tertulis di bawah grafik."></canvas></div><div id="ekstrem" class="ekstrem" aria-live="polite"></div></section>

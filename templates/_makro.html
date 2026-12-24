@@ -1,0 +1,21 @@
+{# Komponen bersama. Impor: {% from "_makro.html" import ikon, ... %} #}
+{% macro ikon(n) %}<svg class="ikon" aria-hidden="true" focusable="false"><use href="{{ aset('img/ikon.svg') }}#{{ n }}"/></svg>{% endmacro %}
+
+{% macro gbr(nama, kelas='gbr') %}{% set g, foto = gambar_komoditas(nama) %}{% if foto %}<img class="{{ kelas }}" src="{{ foto }}" alt="" width="32" height="32" loading="lazy">{% else %}<svg class="{{ kelas }}" aria-hidden="true" focusable="false"><use href="{{ aset('img/komoditas.svg') }}#{{ g }}"/></svg>{% endif %}{% endmacro %}
+
+{% macro lencana(s) %}<span class="lencana {{ s }}">{{ ikon({'Siaga':'exclamation-octagon','Waspada':'exclamation-triangle','Aman':'check-circle','Belum':'question-circle'}[s]) }}{{ s }}</span>{% endmacro %}
+
+{% macro remah(jejak) %}<nav aria-label="Jejak halaman"><ol class="remah">{% for nama, alamat in jejak %}<li>{% if alamat %}<a href="{{ alamat }}">{{ nama }}</a>{% else %}<span aria-current="page">{{ nama }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endmacro %}
+
+{% macro nomor(tujuan, hal, n, arg) %}{% if n > 1 %}<nav class="nomor" aria-label="Halaman">
+<a class="btn btn-sm btn-outline-primary {{ 'disabled' if hal==1 }}" {% if hal>1 %}href="{{ url_for(tujuan, hal=hal-1, **arg) }}"{% else %}aria-disabled="true"{% endif %}>{{ ikon('chevron-left') }} Sebelumnya</a>
+<span>Halaman {{ hal }} dari {{ n }}</span>
+<a class="btn btn-sm btn-outline-primary {{ 'disabled' if hal==n }}" {% if hal<n %}href="{{ url_for(tujuan, hal=hal+1, **arg) }}"{% else %}aria-disabled="true"{% endif %}>Berikutnya {{ ikon('chevron-right') }}</a></nav>{% endif %}{% endmacro %}
+
+{% macro kosong(judul, isi='', ikon_nama='inbox') %}<div class="panel kosong">{{ ikon(ikon_nama) }}<b>{{ judul }}</b>{% if isi %}<p>{{ isi }}</p>{% endif %}{{ caller() if caller }}</div>{% endmacro %}
+
+{% macro peringatan(jenis, judul, isi='') %}<div class="alert {{ jenis }}" role="{{ 'alert' if jenis=='bahaya' else 'status' }}">{{ ikon({'sukses':'check-circle','bahaya':'x-circle','waspada':'exclamation-triangle','info':'info-circle'}[jenis]) }}<div><b>{{ judul }}</b>{{ isi }}{{ caller() if caller }}</div></div>{% endmacro %}
+
+{% macro dialog_konfirmasi() %}<dialog id="konfirmasi" aria-labelledby="konfirmasi-judul" aria-describedby="konfirmasi-isi">
+<h2 id="konfirmasi-judul"></h2><p id="konfirmasi-isi"></p>
+<div class="tombol-dialog"><button type="button" class="btn btn-light" value="batal">Batal</button><button type="button" class="btn btn-primary" value="ya">Lanjutkan</button></div></dialog>{% endmacro %}

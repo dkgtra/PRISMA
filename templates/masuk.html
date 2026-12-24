@@ -1,0 +1,31 @@
+{% from "_makro.html" import ikon, peringatan %}<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#043651"><meta name="robots" content="noindex">
+<title>Masuk admin | PRISMA Gianyar</title>
+<link rel="icon" href="{{ aset('img/logo-mark.webp') }}">
+<link href="{{ aset('css/tokens.css') }}" rel="stylesheet"><link href="{{ aset('css/base.css') }}" rel="stylesheet"><link href="{{ aset('css/app.css') }}" rel="stylesheet"><link href="{{ aset('css/admin.css') }}" rel="stylesheet"><link href="{{ aset('css/tema.css') }}" rel="stylesheet"><link href="{{ aset('css/estetik.css') }}" rel="stylesheet"></head>
+<body data-ikon="{{ aset('img/ikon.svg') }}">
+<div class="hal-masuk">
+ <section class="masuk-kiri" aria-label="Tentang PRISMA">
+  <a class="logo-kotak" href="{{ url_for('beranda') }}"><img src="{{ aset('img/logo-prisma.webp') }}" alt="PRISMA, beranda" width="600" height="184"></a>
+  <div><h2>Pemantauan harga bahan pokok Kabupaten Gianyar</h2><p>Area kerja petugas BPS.</p></div>
+  <img class="pasar" src="{{ aset('img/pasar.svg') }}" alt="" width="480" height="250">
+  {% if ringkas %}<div><p>{{ ringkas.total }} komoditas pada {{ ringkas.t|tgl }}</p>
+   <div class="masuk-angka">{% for s,n in ringkas.hitung.items() %}<div class="{{ s }}"><strong data-hitung="{{ n }}">{{ n }}</strong><span>{{ s }}</span></div>{% endfor %}</div></div>{% endif %}
+ </section>
+ <main class="masuk-kanan"><div class="dalam">
+  <h1>Masuk admin</h1><p class="catatan">Gunakan kata sandi administrator PRISMA.</p>
+  {% for jenis, pesan in get_flashed_messages(with_categories=true) %}{{ peringatan(jenis, pesan) }}{% endfor %}
+  {% if galat %}<div id="galat">{{ peringatan('bahaya' if aktif else 'waspada', galat) }}</div>{% endif %}
+  <form method="post" novalidate id="form-masuk">
+   <input type="hidden" name="csrf" value="{{ csrf() }}">
+   <div><label for="sandi">Kata sandi</label>
+    <div class="sandi"><input type="password" id="sandi" name="sandi" class="form-control" autocomplete="current-password" placeholder="Masukkan kata sandi" required {{ 'disabled' if not aktif else 'autofocus' }} {% if galat and aktif %}aria-invalid="true" aria-describedby="galat"{% endif %}>
+    <button type="button" class="btn btn-outline-secondary" id="lihat" aria-controls="sandi" aria-pressed="false" aria-label="Tampilkan kata sandi" {{ 'disabled' if not aktif }}>{{ ikon('eye') }}</button></div>
+    <p class="galat-isian" id="sandi-kosong" hidden>Kata sandi belum diisi.</p></div>
+   <button class="btn btn-primary" {{ 'disabled' if not aktif }}>Masuk</button>
+   <a class="btn btn-light" href="{{ url_for('beranda') }}">{{ ikon('arrow-left') }}Kembali ke beranda</a>
+  </form></div></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="{{ aset('js/ui.js') }}"></script><script src="{{ aset('js/admin.js') }}"></script><script src="{{ aset('js/gerak.js') }}" defer></script></body></html>

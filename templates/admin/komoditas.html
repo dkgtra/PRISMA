@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}{% from "_makro.html" import ikon, gbr, nomor, kosong %}{% block judul %}Data Komoditas{% endblock %}{% block konten %}
+<div class="kepala"><div><h1>Data Komoditas</h1><p>Mengikuti data SP2KP, hanya dapat dibaca.</p></div></div>
+<form class="panel filter" role="search" data-rangka="#hasil">
+ <label>Cari komoditas<input type="search" name="q" class="form-control" value="{{ arg.q }}" placeholder="Contoh: cabai"></label>
+ <label>Satuan<select name="satuan" class="form-select" data-kirim><option value="">Semua</option>{% for s in satuan_ada %}<option {{ 'selected' if arg.satuan==s }}>{{ s }}</option>{% endfor %}</select></label>
+ <label>Kelengkapan<select name="kondisi" class="form-select" data-kirim>{% for v,l in [('','Semua'),('lengkap','Sampai tanggal terbaru'),('tertinggal','Belum ada data terbaru')] %}<option value="{{ v }}" {{ 'selected' if arg.kondisi==v }}>{{ l }}</option>{% endfor %}</select></label>
+ <label>Urutkan<select name="urut" class="form-select" data-kirim>{% for v,l in [('nama','Nama A–Z'),('banyak','Pengamatan terbanyak'),('akhir','Data paling lama')] %}<option value="{{ v }}" {{ 'selected' if arg.urut==v }}>{{ l }}</option>{% endfor %}</select></label>
+ <div class="aksi"><button class="btn btn-primary">{{ ikon('search') }}Cari</button><a class="btn btn-light" href="{{ url_for('admin_komoditas') }}">Reset</a></div></form>
+<p class="catatan" aria-live="polite">{{ jumlah }} komoditas</p>
+<div id="hasil">{% if not daftar %}{{ kosong('Filter tidak menghasilkan data', 'Ubah kata kunci atau tekan Reset.') }}{% else %}
+<div class="panel rapat"><table class="kartu-ponsel"><thead><tr><th scope="col">Komoditas</th><th scope="col">Satuan</th><th scope="col">Pengamatan</th><th scope="col">Data pertama</th><th scope="col">Data terakhir</th><th scope="col">Harga terakhir</th><th scope="col">Aksi</th></tr></thead><tbody>
+{% for k in daftar %}<tr><td data-l="Komoditas"><span class="nama-kom">{{ gbr(k.nama) }}{{ k.nama }}</span></td><td data-l="Satuan">{{ k.satuan }}</td><td data-l="Pengamatan">{{ k.banyak|angka }}</td><td data-l="Data pertama">{{ k.pertama|tgl(true) }}</td>
+<td data-l="Data terakhir">{{ k.akhir|tgl(true) }}{% if k.tertinggal %} <span class="lencana Waspada">{{ ikon('exclamation-triangle') }}Tertinggal</span>{% endif %}</td><td data-l="Harga terakhir">{{ k.harga|rp }}</td>
+<td data-l="Aksi"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_harga', id=k.id) }}" aria-label="Lihat data harga {{ k.nama }}">Data harga</a></td></tr>{% endfor %}</tbody></table></div>
+{{ nomor('admin_komoditas', hal, n, arg) }}{% endif %}</div>
+{% endblock %}
