@@ -17,7 +17,6 @@
 </aside>
 <div class="isi">
  <header class="atas"><button id="menu" class="tombol-ikon tombol-menu" type="button" aria-label="Ciutkan atau lebarkan menu" aria-controls="sisi" aria-expanded="true">{{ ikon('list') }}</button>
-  <a class="merek-atas" href="{{ url_for('beranda') }}"><img src="{{ aset('img/logo-ringkas.webp') }}" alt="PRISMA, beranda" width="568" height="157"></a>
   <div class="judul-hal">{{ remah([('Beranda', url_for('beranda')), ('PRISMA Gianyar', None)]) }}<b>{{ self.judul() }}</b></div>
   <div class="info-grup"><div class="info-data"><span class="titik {{ 'ok' if terbaru }}" aria-hidden="true"></span><small>Data terbaru</small><b>{{ terbaru|tgl(true) if terbaru else 'Belum ada data' }}</b></div>
   <div class="info-data sembunyi-sedang">{{ ikon('arrow-repeat') }}<small>Sinkronisasi terakhir</small><b>{% if meta.terakhir %}{{ meta.terakhir|tgl(true) }}, {{ meta.terakhir[11:16] }}{% else %}Belum pernah{% endif %}</b></div></div>
