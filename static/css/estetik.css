@@ -358,3 +358,47 @@ table td a:not(.btn):hover{color:var(--aksi);text-decoration:underline}
   }
 }
 @keyframes naik-hp{from{opacity:.25;translate:0 16px}}
+
+/* v52: header HP berlogo dan tata letak HP yang lebih rapi (tampilan PC tidak berubah) */
+.merek-atas{display:none}
+@media(max-width:768px){
+  .publik .atas{min-height:60px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));box-shadow:0 10px 22px -20px #04365180}
+  .publik .atas::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#0093DD,#68B92E,#EB891B)}
+  .merek-atas{display:block;flex:none;margin-right:auto}
+  .merek-atas img{display:block;width:auto;height:34px}
+  .publik .atas .judul-hal{display:none}
+  .publik .atas .info-grup{padding:5px 12px;background:var(--latar);border:1px solid var(--garis);border-radius:999px}
+  .publik .utama{padding:14px 12px}
+  .publik .utama h2{font-size:1.15rem;line-height:1.3}
+  /* judul halaman jadi satu kartu, tombol selebar kartu */
+  .publik .utama>.kepala{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px;padding:16px;background:var(--permukaan);border:1px solid var(--garis);border-radius:18px;box-shadow:var(--bayang-1)}
+  .publik .utama .kepala h1{font-size:1.4rem}
+  .publik .kepala p{font-size:var(--t-s)}
+  .publik .kepala .kontrol{width:100%}
+  .publik .kepala .kontrol>*{flex:1 1 0;min-width:0}
+  .publik .kepala .btn:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+  .publik .utama>.btn,.publik .utama>p>.btn{width:100%;min-height:44px;margin-bottom:12px}
+  /* filter */
+  .publik .filter{gap:12px 10px;padding:14px;border-radius:18px}
+  .publik .filter .form-control,.publik .filter .form-select,.publik .filter .btn{min-height:44px}
+  .publik .filter>label:has(input[name=q]){grid-column:1/-1}
+  .publik .filter>label:has(input[type=date]:not([name=tgl])){grid-column:auto;min-width:0}
+  .publik .filter input[type=date]:not([name=tgl]){width:100%;min-width:0;padding-inline:8px}
+  /* peringatan: tiga status sejajar */
+  .publik .tiga:has(>.tingkat){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .publik .tiga>.tingkat{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;min-width:0;margin:0;padding:12px 10px;border-radius:16px;text-align:left}
+  .publik .tiga>.tingkat>span{font-size:var(--t-s)}
+  .publik .tiga>.tingkat>strong{margin:0;font-size:1.75rem;line-height:1}
+  .publik .tiga>.tingkat>small{margin:0;font-size:.72rem;line-height:1.35}
+  .publik #tab{display:flex;width:100%}
+  .publik #tab>.btn{flex:1 1 auto;min-height:40px;padding-inline:4px}
+  .publik .alat .form-control{min-height:44px}
+  .publik .alat .form-select{flex:1 1 100%;width:100%;min-height:44px}
+  /* tabel riwayat dan kontrol grafik */
+  .publik .matriks th,.publik .matriks td{padding:10px 8px;font-size:var(--t-s)}
+  .publik .matriks .nm{min-width:116px}
+  .publik .kepala-bagian>.kontrol{width:100%}
+  .publik .kepala-bagian .menu-turun{flex:1 1 100%}
+  .publik .kepala-bagian .menu-turun>summary{width:100%;min-height:42px;align-content:center}
+}
+@media(max-width:359px){.publik .filter>label:has(input[type=date]:not([name=tgl])){grid-column:1/-1}}
