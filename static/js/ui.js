@@ -108,3 +108,5 @@ semuaEl('.gulir,.panel.rapat,.matriks').forEach(el => {
   el.tabIndex = 0; el.setAttribute('role', 'region');
   el.setAttribute('aria-label', el.closest('section')?.querySelector('h2')?.textContent || 'Tabel data');
 });
+
+;addEventListener('scroll',()=>{const c=document.body.classList;scrollY>48?c.add('tergulir'):scrollY<8&&c.remove('tergulir')},{passive:true});

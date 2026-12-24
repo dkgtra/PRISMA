@@ -1,0 +1,134 @@
+/* PRISMA mobile design system. Semua aturan hanya berlaku sampai 768px; desktop tidak berubah.
+   Sudut: 4 struktur, 6 kontrol, 8 panel (--r1/--r2 dari tokens.css). Pemisah: garis 1px, tanpa bayangan. */
+.merek-hp{display:none}
+@media(max-width:768px){
+:root{--latar:#F4F5F7;--tepi:16px}
+
+/* 1. Header dan navigasi */
+.publik .isi{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.publik .atas{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;min-height:56px;margin:0;padding:calc(8px + env(safe-area-inset-top)) var(--tepi) 8px;background:var(--primer);border:0;border-radius:0;box-shadow:none}
+.publik .merek-hp{display:grid;place-items:center;flex:none;width:36px;height:36px;background:#fff;border-radius:var(--r1)}
+.merek-hp img{width:26px;height:auto}
+.publik .atas .judul-hal{flex:1;min-width:0}
+.publik .atas .judul-hal nav{display:none}
+.publik .atas .judul-hal b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;font:700 1.0625rem var(--huruf-judul)}
+.publik .atas .info-grup{flex:none;margin:0;padding:0 0 0 12px;background:none;border:0;border-left:1px solid #ffffff38;border-radius:0}
+.publik .atas .info-data :is(small,b){color:#fff}
+.publik .atas .info-data small{color:var(--teks-balik-2)}
+.publik .sisi{inset:auto 0 0 0;width:100%;margin:0;padding:0 4px env(safe-area-inset-bottom);background:#fff;border:0;border-top:1px solid var(--garis-sedang);border-radius:0;box-shadow:none}
+.publik .sisi nav{gap:0}
+.publik .sisi nav a{min-height:56px;border-radius:0;background:none;color:var(--teks-2);font-size:.72rem}
+.publik .sisi nav a.aktif{background:none;color:var(--primer);font-weight:700}
+.publik .sisi nav a.aktif .ikon{color:var(--primer)}
+.publik .sisi nav a.aktif::before{content:"";display:block;position:absolute;top:0;left:14px;right:14px;width:auto;height:3px;border-radius:0;background:var(--primer)}
+
+/* 2. Kanvas, judul, panel */
+.publik .utama{padding:var(--tepi)}
+.publik .utama>:is(.panel,section,.kepala,.tiga,.alat){margin:0 0 20px}
+.publik .utama .panel{padding:16px;border:1px solid var(--garis);border-radius:var(--r2);background-image:none;box-shadow:none}
+.publik .utama .panel:is(.kartu-luar,.rapat,.matriks){padding:0}
+.publik .utama h1{margin:0 0 4px;font-size:1.375rem;line-height:1.2;letter-spacing:-.01em}
+.publik .utama h2{margin:0 0 4px;font-size:1.0625rem;line-height:1.3}
+.publik .utama .kepala{display:grid;gap:12px;padding:0 0 16px;background:none;border:0;border-bottom:2px solid var(--primer);border-radius:0;box-shadow:none;color:var(--teks)}
+.publik .utama .kepala :is(h1,p,label){color:var(--teks)}
+.publik .utama .kepala::before,.publik .utama .kepala::after{display:none}
+.publik .kepala :is(form,label){display:grid;gap:4px;width:100%;margin:0}
+.publik .kepala-bagian{display:grid;gap:12px;padding:14px 14px 10px}
+.publik .panel:not(.kartu-luar)>.kepala-bagian{padding:0 0 10px}
+.publik .catatan{margin:0 0 12px}
+
+/* 3. Tombol dan isian */
+.publik :is(.form-control,.form-select){width:100%;min-width:0;min-height:44px;border-radius:var(--r1);font-size:1rem}
+.publik .btn:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:var(--r1);box-shadow:none;transition:opacity var(--cepat)}
+.publik .btn:active{opacity:.7}
+.publik :is(.kepala .kontrol,.kepala .aksi,.filter .aksi,.tombol-dialog){display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;width:100%}
+.publik .utama .panel.filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;align-items:end}
+.publik .filter label{display:grid;gap:4px;min-width:0;margin:0;font-size:.8125rem;font-weight:600}
+.publik .filter label:has([type=search],[name=id]),.publik .filter .aksi{grid-column:1/-1}
+.publik .kontrol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.publik .kontrol>*{width:100%;max-width:none;min-width:0;margin:0}
+.publik .kontrol>[type=search]{grid-column:1/-1}
+.publik .nomor{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.publik dialog{width:calc(100% - 32px);max-width:400px;border-radius:var(--r3)}
+
+/* 4. Ringkasan: satu blok tabel angka, bukan kartu terpisah */
+.publik .utama .ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:0;overflow:hidden;background:var(--garis-sedang);border:1px solid var(--garis-sedang);border-radius:var(--r2);box-shadow:none}
+.publik .utama .ringkas>*{opacity:1!important;transform:none!important;translate:none!important;display:flex;flex-direction:column;gap:2px;min-width:0;margin:0;padding:12px;background:#fff;border:0;border-radius:0;box-shadow:none}
+.publik .ringkas strong{font-size:1.375rem;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.publik .ringkas small{font-size:.75rem;line-height:1.25}
+.publik .utama .ringkas:has(>:first-child:is(:nth-last-child(4),:nth-last-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}
+.publik .utama .ringkas>:first-child:is(:nth-last-child(5),:nth-last-child(7)){grid-column:1/-1;padding:16px;background:var(--primer)}
+.publik .utama .ringkas>:first-child:is(:nth-last-child(5),:nth-last-child(7))>*{color:#fff}
+.publik .utama .ringkas>:first-child:is(:nth-last-child(5),:nth-last-child(7))>strong{font-size:2.125rem}
+
+/* 5. Peringatan */
+.publik .utama .tiga{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:none;border:0;border-radius:0;overflow:visible}
+.publik .utama .tiga:has(>.tingkat){gap:0;overflow:hidden;background:#fff;border:1px solid var(--garis-sedang);border-radius:var(--r2)}
+.publik .utama .tiga>.tingkat{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;margin:0;padding:12px 14px;border:0;border-bottom:1px solid var(--garis);border-left:4px solid var(--w);border-radius:0}
+.publik .tiga .tingkat>*{grid-column:1;margin:0}
+.publik .tiga .tingkat>strong{grid-column:2;grid-row:1/3}
+.publik .alat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.publik .alat>:is(#tab,#cari){grid-column:1/-1;width:100%;max-width:none}
+.publik .alat>:is(select,button){width:100%;min-width:0}
+.publik #tab{display:flex;gap:6px;overflow-x:auto}
+.publik #tab .btn{flex:1 0 auto}
+.publik .tabel-peringatan #kartu article:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:14px;border-radius:0;box-shadow:none}
+.publik #kartu article>*{min-width:0}
+.publik #kartu article>a{grid-area:1/1}
+.publik #kartu article>:nth-child(2){grid-area:1/2;justify-self:end}
+.publik #kartu article>b{grid-area:2/1;font-size:1.25rem}
+.publik #kartu article>[data-l=Perubahan]{grid-area:2/2;text-align:right}
+.publik #kartu article>[data-l=Sebelumnya]{grid-area:3/1}
+.publik #kartu article>svg{grid-area:3/2;width:100%;height:32px}
+.publik #kartu article>.pin{grid-area:4/1/5/3;width:100%}
+
+/* 6. Data, riwayat: daftar bergaris */
+.publik .utama .tinggi{max-height:none}
+.publik .utama .kartu-ponsel tbody{display:block;gap:0;padding:0}
+.publik .utama .kartu-ponsel tbody tr{margin:0;padding:14px;border:0;border-bottom:1px solid var(--garis);border-radius:0;box-shadow:none;font-variant-numeric:tabular-nums}
+.publik .utama .kartu-ponsel tbody tr:has([data-l=Status]){grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.publik tr:has([data-l=Status])>td[data-l=Komoditas]{grid-area:1/1}
+.publik tr:has([data-l=Status])>td[data-l=Status]{grid-area:1/2;justify-self:end}
+.publik tr:has([data-l=Status])>td[data-l$=erbaru]{grid-area:2/1;font:700 1.25rem var(--huruf-judul)}
+.publik tr:has([data-l=Status])>td[data-l=Persentase]{grid-area:2/2;text-align:right;font-weight:700}
+.publik tr:has([data-l=Status])>td[data-l=Sebelumnya]{grid-area:3/1}
+.publik tr:has([data-l=Status])>td[data-l=Perubahan]{grid-area:3/2;text-align:right}
+.publik tr:has([data-l=Status])>td[data-l=Detail]{grid-area:4/1/5/3;justify-self:stretch}
+.publik td[data-l=Detail]>*{width:100%}
+.publik tr:has([data-l=Status])>td[data-l=No]{display:none}
+.publik tr:has([data-l=Status])>td:is([data-l=Komoditas],[data-l=Status])::before{display:none}
+.publik .utama .lihat-lagi:not([hidden]){display:flex;width:calc(100% - 24px);margin:12px;border:1px solid var(--garis-sedang)}
+.publik .matriks{overflow:auto}
+.publik .matriks .no{display:none}
+.publik .matriks .nm{position:sticky;left:0;z-index:1;min-width:112px;max-width:132px;background:#fff;white-space:normal}
+.publik .geser-tanggal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.publik .geser-tanggal strong{grid-column:1/-1;order:-1}
+.publik .geser-tanggal a:last-child{grid-column:1/-1}
+
+/* 7. Grafik, detail, analisis, laporan */
+.publik .grafik{height:300px;min-width:0}
+.publik .grafik:has(#batang){height:380px}
+.publik .judul-kom{display:flex;align-items:center;gap:12px;min-width:0}
+.publik .judul-kom .gbr-besar{width:56px;height:56px;border-radius:var(--r2)}
+.publik .utama .kilas{border-radius:var(--r2);box-shadow:none}
+.publik .baris-daftar{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--garis)}
+.publik .lapor,.publik .lapor form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+
+.publik .alat>#urut{grid-column:1/-1}
+.publik .utama .kepala>.kontrol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.publik .utama .kepala>.kontrol>.btn{width:100%}
+
+/* 8. Beranda */
+.landing .kop-situs{position:sticky;top:0;z-index:30;border-radius:0;box-shadow:0 1px 0 #ffffff26}
+.landing :is(.pahlawan,.pita,.penutup){border-radius:0}
+.landing .wadah :is(article,details,.panel){border-radius:var(--r2);box-shadow:none}
+.landing .menu-kop summary{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r1);background:var(--primer);color:#fff;list-style:none}
+.landing .menu-kop nav a{display:flex;align-items:center;min-height:44px;border-radius:var(--r1)}
+.landing :is(.btn,.form-select){min-height:44px;border-radius:var(--r1)}
+}
+@media(max-width:374px){
+:root{--tepi:12px}
+.publik .merek-hp,.publik .atas .info-data small{display:none}
+.publik .utama .ringkas>*{padding:10px 8px}
+.publik .ringkas strong{font-size:1.125rem}
+}
