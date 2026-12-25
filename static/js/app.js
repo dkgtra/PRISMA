@@ -54,9 +54,11 @@ function daftar() {
   function saring() {
     const q = $('#cari').value.toLowerCase(), arah = +$('#urut').value;
     let n = 0;
-    kartu.sort((a, b) => arah * (a.dataset.p - b.dataset.p)).forEach(k => {
+    kartu.sort((a, b) => arah * (a.dataset.p - b.dataset.p)).forEach((k, i) => {
       k.hidden = !((kat === 'Semua' || k.dataset.kat === kat || (kat === 'Dipantau' && pantau().includes(+k.querySelector('.pin').dataset.id))) && k.dataset.nama.includes(q));
-      n += !k.hidden; $('#kartu').append(k);
+      n += !k.hidden;
+      // Pindahkan hanya jika urutan berubah, agar halaman tidak melompat saat Pantau diklik.
+      if ($('#kartu').children[i] !== k) $('#kartu').insertBefore(k, $('#kartu').children[i]);
     });
     $('#nihil').hidden = n > 0;
     tab.forEach(t => t.setAttribute('aria-pressed', t.dataset.kat === kat));

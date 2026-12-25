@@ -5,8 +5,8 @@
 <link rel="icon" href="{{ aset('img/logo-mark.webp') }}">
 <link rel="preload" href="{{ url_for('static',filename='fonts/jakarta.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static',filename='fonts/sourcesans.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link href="{{ aset('css/tokens.css') }}" rel="stylesheet"><link href="{{ aset('css/base.css') }}" rel="stylesheet"><link href="{{ aset('css/app.css') }}" rel="stylesheet"><link href="{{ aset('css/tema.css') }}" rel="stylesheet"><link href="{{ aset('css/estetik.css') }}" rel="stylesheet"><link href="{{ aset('css/hp.css') }}" rel="stylesheet"></head>
-<body class="publik" data-tanggal='{{ semua|tojson }}' data-ikon="{{ aset('img/ikon.svg') }}">
+<link href="{{ aset('css/tokens.css') }}" rel="stylesheet"><link href="{{ aset('css/base.css') }}" rel="stylesheet"><link href="{{ aset('css/app.css') }}" rel="stylesheet"><link href="{{ aset('css/tema.css') }}" rel="stylesheet"><link href="{{ aset('css/estetik.css') }}" rel="stylesheet"><link href="{{ aset('css/hp.css') }}" rel="stylesheet"><link href="{{ aset('css/seluler.css') }}" rel="stylesheet"><link href="{{ aset('css/kartu.css') }}" rel="stylesheet"></head>
+<body class="publik warna" data-tanggal='{{ semua|tojson }}' data-ikon="{{ aset('img/ikon.svg') }}">
 <a class="loncat" href="#konten">Langsung ke isi</a>
 <aside class="sisi" id="sisi">
  <a class="merek-sisi" href="{{ url_for('beranda') }}"><img class="lebar" src="{{ aset('img/logo-ringkas.webp') }}" alt="PRISMA, beranda" width="568" height="157"><img class="mark" src="{{ aset('img/logo-mark.webp') }}" alt="PRISMA, beranda" width="96" height="88"></a>
@@ -29,4 +29,4 @@
  </main>
 </div>
 <div id="toast" role="status" aria-live="polite" data-pesan='{{ get_flashed_messages(with_categories=true)|tojson }}'></div>
-<script src="{{ aset('js/ui.js') }}"></script><script src="{{ aset('js/app.js') }}"></script>{% block skrip %}{% endblock %}<script src="{{ aset('js/gerak.js') }}" defer></script><script src="{{ aset('vendor/motion.js') }}" defer></script><script src="{{ aset('js/fokus.js') }}" defer></script></body></html>
+<script src="{{ aset('js/ui.js') }}"></script><script src="{{ aset('js/app.js') }}"></script>{% block skrip %}{% endblock %}<script src="{{ aset('js/gerak.js') }}" defer></script><script src="{{ aset('vendor/motion.js') }}" defer></script><script src="{{ aset('js/fokus.js') }}" defer></script><script src="{{ aset('js/seluler.js') }}" defer></script></body></html>

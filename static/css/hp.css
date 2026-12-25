@@ -52,6 +52,7 @@
 .publik dialog{width:calc(100% - 32px);max-width:400px;border-radius:var(--r3)}
 
 /* 4. Ringkasan: satu blok tabel angka, bukan kartu terpisah */
+.publik .utama .ket-status{display:none}
 .publik .utama .ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:0;overflow:hidden;background:var(--garis-sedang);border:1px solid var(--garis-sedang);border-radius:var(--r2);box-shadow:none}
 .publik .utama .ringkas>*{opacity:1!important;transform:none!important;translate:none!important;display:flex;flex-direction:column;gap:2px;min-width:0;margin:0;padding:12px;background:#fff;border:0;border-radius:0;box-shadow:none}
 .publik .ringkas strong{font-size:1.375rem;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

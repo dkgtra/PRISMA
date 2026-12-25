@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="320" viewBox="0 0 390 320">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0093DD" stop-opacity=".34"/><stop offset="1" stop-color="#0093DD" stop-opacity=".04"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#68B92E" stop-opacity=".34"/><stop offset="1" stop-color="#68B92E" stop-opacity=".04"/></linearGradient>
+<linearGradient id="j" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EB891B" stop-opacity=".34"/><stop offset="1" stop-color="#EB891B" stop-opacity=".04"/></linearGradient>
+<linearGradient id="atas" gradientUnits="userSpaceOnUse" x1="-184" x2="184"><stop stop-color="#EB891B" stop-opacity="0"/><stop offset="1" stop-color="#EB891B" stop-opacity=".75"/></linearGradient>
+<linearGradient id="bawah" gradientUnits="userSpaceOnUse" x1="-184" x2="184"><stop stop-color="#0093DD" stop-opacity=".75"/><stop offset="1" stop-color="#0093DD" stop-opacity="0"/></linearGradient>
+</defs>
+<g transform="translate(0 262) skewX(-13)">
+<rect x="116" y="-68" width="36" height="68" rx="7" fill="url(#b)"/>
+<rect x="165" y="-102" width="36" height="102" rx="7" fill="url(#h)"/>
+<rect x="214" y="-136" width="36" height="136" rx="7" fill="url(#j)"/>
+</g>
+<g transform="translate(195 200) rotate(-16)">
+<path d="M-184 0A184 84 0 0 1 184 0A184 79 0 0 0-184 0Z" fill="url(#atas)"/>
+<path d="M-184 0A184 84 0 0 0 184 0A184 79 0 0 1-184 0Z" fill="url(#bawah)"/>
+</g>
+</svg>

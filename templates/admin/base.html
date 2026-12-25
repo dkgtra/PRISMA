@@ -1,31 +1,33 @@
 {% from "_makro.html" import ikon, remah, peringatan, dialog_konfirmasi %}<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#043651"><meta name="robots" content="noindex">
 <title>{% block judul %}{% endblock %} | Admin PRISMA</title>
 <link rel="icon" href="{{ aset('img/logo-mark.webp') }}">
 <link rel="preload" href="{{ url_for('static',filename='fonts/jakarta.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static',filename='fonts/sourcesans.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link href="{{ aset('css/tokens.css') }}" rel="stylesheet"><link href="{{ aset('css/base.css') }}" rel="stylesheet"><link href="{{ aset('css/app.css') }}" rel="stylesheet"><link href="{{ aset('css/admin.css') }}" rel="stylesheet"><link href="{{ aset('css/tema.css') }}" rel="stylesheet"><link href="{{ aset('css/estetik.css') }}" rel="stylesheet"></head>
-<body class="admin" data-ikon="{{ aset('img/ikon.svg') }}">
+<link href="{{ aset('css/tokens.css') }}" rel="stylesheet"><link href="{{ aset('css/base.css') }}" rel="stylesheet"><link href="{{ aset('css/app.css') }}" rel="stylesheet"><link href="{{ aset('css/admin.css') }}" rel="stylesheet"><link href="{{ aset('css/tema.css') }}" rel="stylesheet"><link href="{{ aset('css/estetik.css') }}" rel="stylesheet"><link href="{{ aset('css/hp.css') }}" rel="stylesheet"><link href="{{ aset('css/seluler.css') }}" rel="stylesheet"></head>
+<body class="admin publik" data-ikon="{{ aset('img/ikon.svg') }}">
 <a class="loncat" href="#konten">Langsung ke isi</a>
 <aside class="sisi" id="sisi">
  <a class="merek-sisi" href="{{ url_for('admin_dashboard') }}"><img class="lebar" src="{{ aset('img/logo-ringkas.webp') }}" alt="PRISMA, dashboard admin" width="568" height="157"><img class="mark" src="{{ aset('img/logo-mark.webp') }}" alt="PRISMA, dashboard admin" width="96" height="88"></a>
  <p class="sub">Panel Admin</p>
- <nav aria-label="Menu admin">{% for ep,ik,nama in [('admin_dashboard','speedometer2','Dashboard Admin'),('admin_komoditas','box-seam','Data Komoditas'),('admin_harga','table','Data Harga'),('admin_sinkron','arrow-repeat','Sinkronisasi Data'),('admin_riwayat','clock-history','Riwayat Sinkronisasi'),('admin_laporan','exclamation-triangle','Riwayat Bug')] %}
-  <a href="{{ url_for(ep) }}" title="{{ nama }}" class="{{ 'aktif' if request.endpoint==ep }}" {% if request.endpoint==ep %}aria-current="page"{% endif %}>{{ ikon(ik) }}<span>{{ nama }}</span></a>{% endfor %}
-  <p class="label-menu">Situs publik</p><a href="{{ url_for('dashboard') }}" title="Lihat situs publik">{{ ikon('box-arrow-up-right') }}<span>Lihat situs publik</span></a></nav>
+ <nav aria-label="Menu admin">{% for ep,ik,nama,pendek in [('admin_dashboard','speedometer2','Dashboard Admin','Dashboard'),('admin_komoditas','box-seam','Data Komoditas','Komoditas'),('admin_harga','table','Data Harga','Harga'),('admin_sinkron','arrow-repeat','Sinkronisasi Data','Sinkron'),('admin_riwayat','clock-history','Riwayat Sinkronisasi','Riwayat'),('admin_laporan','exclamation-triangle','Riwayat Bug','Bug')] %}
+  <a href="{{ url_for(ep) }}" title="{{ nama }}" class="{{ 'aktif' if request.endpoint==ep }}" {% if request.endpoint==ep %}aria-current="page"{% endif %}>{{ ikon(ik) }}<span class="panjang">{{ nama }}</span><span class="pendek">{{ pendek }}</span></a>{% endfor %}
+  <p class="label-menu">Situs publik</p><a href="{{ url_for('dashboard') }}" title="Lihat situs publik" class="luar">{{ ikon('box-arrow-up-right') }}<span>Lihat situs publik</span></a></nav>
  <footer><b>BPS Kabupaten Gianyar</b></footer>
 </aside>
 <button class="tirai" type="button" aria-label="Tutup menu"></button>
 <div class="isi">
  <header class="atas"><button id="menu" class="tombol-ikon tombol-menu" type="button" aria-label="Buka atau ciutkan menu" aria-controls="sisi" aria-expanded="false">{{ ikon('list') }}</button>
+  <a class="merek-hp" href="{{ url_for('admin_dashboard') }}"><img src="{{ aset('img/logo-mark.webp') }}" alt="PRISMA, dashboard admin" width="30" height="28"></a>
   <div class="judul-hal">{{ remah([('Admin', url_for('admin_dashboard')), (self.judul(), None)]) }}<b>{{ self.judul() }}</b></div>
   <div class="pengguna">{{ ikon('person-circle') }}<span>Administrator</span></div>
+  <a class="hanya-hp" href="{{ url_for('dashboard') }}" aria-label="Lihat situs publik">{{ ikon('box-arrow-up-right') }}</a>
   <form method="post" action="{{ url_for('keluar') }}" data-konfirmasi="Sesi admin di perangkat ini akan diakhiri." data-judul="Keluar dari panel admin?" data-ya="Keluar">
-   <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn btn-sm btn-outline-secondary">{{ ikon('box-arrow-right') }}Keluar</button></form>
+   <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn btn-sm btn-outline-secondary" aria-label="Keluar">{{ ikon('box-arrow-right') }}<span>Keluar</span></button></form>
  </header>
  <main class="utama masuk-hal" id="konten" tabindex="-1">{% block konten %}{% endblock %}</main>
 </div>
 {{ dialog_konfirmasi() }}
 <div id="toast" role="status" aria-live="polite" data-pesan='{{ get_flashed_messages(with_categories=true)|tojson }}'></div>
-<script src="{{ aset('js/ui.js') }}"></script><script src="{{ aset('js/admin.js') }}"></script><script src="{{ aset('js/gerak.js') }}" defer></script></body></html>
+<script src="{{ aset('js/ui.js') }}"></script><script src="{{ aset('js/admin.js') }}"></script><script src="{{ aset('js/gerak.js') }}" defer></script><script src="{{ aset('js/seluler.js') }}" defer></script></body></html>

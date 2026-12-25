@@ -1,0 +1,62 @@
+/* Lapisan tampilan seluler, dimuat paling akhir. Desktop tidak berubah. */
+.hanya-hp,.sisi .pendek,.sisi .pil{display:none}
+@media(max-width:768px){
+/* 1. Header dalam: gaya sama dengan PC (publik dan admin) */
+.publik .atas{flex-wrap:wrap;gap:8px;min-height:62px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#fffffff2;border-bottom:1px solid var(--garis);box-shadow:var(--bayang-1)}
+.publik .merek-hp{display:grid;border:1px solid var(--garis);border-radius:10px}
+.publik .atas .judul-hal nav{display:block}
+.publik .atas .remah{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;margin:0;font-size:.6875rem}
+.publik .atas .judul-hal b{color:var(--primer);font-size:.95rem}
+.publik .atas .info-grup{order:3;display:grid;grid-template-columns:1fr 1fr;width:100%;padding:4px 0;background:#fff;border:1px solid var(--garis);border-radius:8px;box-shadow:var(--bayang-1)}
+.publik .atas .info-data{display:grid;min-width:0;padding:0 10px}
+.publik .atas .info-data.sembunyi-sedang{display:grid}
+.publik .atas .info-data+.info-data{border-left:1px solid var(--garis-sedang)}
+.publik .atas .info-data small{display:block;color:var(--teks-2)}
+.publik .atas .info-data b{color:var(--primer);font-size:.75rem}
+.publik .atas .pengguna{display:none}
+.publik .atas .hanya-hp,.publik .atas form .btn{display:grid;place-items:center;flex:none;width:44px;min-height:44px;height:44px;padding:0;background:#fff;color:var(--primer);border:1px solid var(--garis);border-radius:10px}
+.publik .atas form{margin:0}
+.publik .atas form .btn span{display:none}
+
+/* 2. Header beranda: sama dengan PC */
+.landing .kop-situs{background:#fffffff2;box-shadow:var(--bayang-1)}
+.landing .kop-situs .wadah{min-height:68px}
+.landing .merek img{width:124px}
+.landing .merek span{display:block}
+.landing .menu-kop summary{background:#fff;color:var(--primer);border:1px solid var(--garis);border-radius:10px}
+
+/* 3. Navbar bawah mengambang, transparan */
+.publik .isi{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+.publik #toast{bottom:calc(94px + env(safe-area-inset-bottom))}
+.publik .sisi{inset:auto 12px calc(10px + env(safe-area-inset-bottom)) 12px;width:auto;height:auto;padding:6px;transform:none;visibility:visible;overflow:visible;background:#ffffffa8;border:1px solid #ffffffe6;border-radius:28px;box-shadow:0 14px 34px -14px #04365173,0 0 0 1px #04365114;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
+.publik .sisi nav{position:relative;display:flex;gap:2px}
+.publik .sisi nav a{z-index:1;flex:1;flex-direction:column;justify-content:center;gap:3px;min-width:0;min-height:54px;padding:4px 0;border-radius:22px;background:none;box-shadow:none;color:var(--teks-2);font-size:.68rem;-webkit-tap-highlight-color:transparent;transition:color .3s,transform .15s}
+.publik .sisi nav a:active{transform:scale(.9)}
+.publik .sisi nav a.aktif{background:var(--aksi);color:#fff;font-weight:700}
+.publik .sisi nav a.aktif .ikon{color:#fff}
+.publik .sisi nav a.aktif::before{display:none}
+.publik .sisi nav.ada-pil a.aktif{background:none}
+.publik .sisi nav .pil{display:block;position:absolute;top:0;bottom:0;left:0;border-radius:22px;background:var(--aksi);box-shadow:0 8px 16px -8px var(--aksi);transition:transform .42s cubic-bezier(.34,1.35,.5,1),width .42s,opacity .2s}
+.publik .sisi nav a.lompat .ikon{animation:lompat .45s var(--ease)}
+.publik .sisi .label-menu,.publik .sisi nav a.luar,.publik .sisi nav span.panjang{display:none}
+.publik .sisi nav span.pendek{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* 4. Isi panel admin */
+.admin .angka-admin>div{padding:12px}
+.admin .angka-admin strong{font-size:1.2rem}
+
+/* 5. Halaman masuk admin: kepala ringkas dan satu kartu formulir */
+.hal-masuk{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#f4f9fd url(../img/latar-bps.svg) center bottom/min(100%,460px) auto no-repeat}
+.masuk-kiri{flex:none;justify-content:flex-start;align-items:center;gap:14px;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 20px 64px}
+.masuk-kiri .logo-kotak{align-self:center}
+.masuk-kiri h2{margin:0;max-width:26ch;font-size:1.15rem;line-height:1.35}
+.masuk-kiri p,.masuk-kiri>div:has(.masuk-angka){display:none}
+.masuk-kanan{flex:1;display:block;padding:0 16px calc(24px + env(safe-area-inset-bottom));background:none}
+.masuk-kanan>.dalam{position:relative;width:100%;max-width:420px;margin:-40px auto 0;padding:24px 20px;border-radius:20px;box-shadow:0 18px 40px -22px #04365166}
+.masuk-kanan h1{margin:0 0 4px;font-size:1.35rem}
+.masuk-kanan form{width:100%;gap:12px;margin-top:16px}
+.masuk-kanan .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px}
+.masuk-kanan .form-control{min-height:48px;border-radius:12px}
+.masuk-kanan .sandi .btn{flex:none;width:48px}
+}
+@keyframes lompat{35%{transform:translateY(-6px) scale(1.22)}70%{transform:translateY(1px) scale(.94)}}

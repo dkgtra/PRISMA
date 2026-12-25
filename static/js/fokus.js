@@ -8,7 +8,7 @@
   const masuk = (els, tunda = 0) => { if (els.length) animate(els, { opacity: [0, 1], y: [28, 0], scale: [.96, 1] }, { ...pegas, delay: stagger(.09, { startDelay: tunda }) }); };
 
   masuk(semua('.hero .masuk > *'));
-  masuk(semua('.panggung > *'), .2);
+  /* kartu harga dianimasikan lewat CSS agar tidak menimpa miring 3D */
 
   /* harga utama berhitung naik */
   const harga = document.querySelector('.panggung .layar > strong');
@@ -23,7 +23,7 @@
     inView(grup, () => { masuk(anak); }, { amount: .15 });
   });
 
-  hover('.daftar-pantau > a, .status > a, .panggung > *', el => {
+  hover('.daftar-pantau > a, .status > a', el => {
     animate(el, { y: -6 }, pegas);
     return () => { animate(el, { y: 0 }, pegas); };
   });

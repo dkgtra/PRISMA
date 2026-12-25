@@ -7,7 +7,7 @@ semua('.spark').forEach(s => {
   const min = Math.min(...h), r = Math.max(...h) - min;
   s.setAttribute('viewBox', '0 0 100 30'); s.setAttribute('preserveAspectRatio', 'none');
   const titik = h.map((v, i) => `${i / (h.length - 1) * 100},${r ? 28 - (v - min) / r * 26 : 15}`).join(' ');
-  s.innerHTML = `<polyline pathLength="1" vector-effect="non-scaling-stroke" points="${titik}"/>`;
+  s.innerHTML = (s.classList.contains('besar') ? `<polygon points="0,30 ${titik} 100,30"/>` : '') + `<polyline pathLength="1" vector-effect="non-scaling-stroke" points="${titik}"/>`;
 });
 let grafik;
 function gambar() {

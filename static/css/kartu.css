@@ -1,0 +1,70 @@
+/* Warna dan keterbacaan kartu menu utama di seluler. Navbar tidak disentuh. */
+.ringkas span>.ikon{display:none}
+@media(max-width:768px){
+.warna{--latar:#F4F7FB;--g-biru:linear-gradient(140deg,#075E92,#1B8CC4);--g-merah:linear-gradient(140deg,#B82F3D,#E0545A);--g-hijau:linear-gradient(140deg,#2C7016,#4E9E28);--g-jingga:linear-gradient(140deg,#A85400,#CE7409);--g-ungu:linear-gradient(140deg,#4C43AE,#7466D4);--bayang-kartu:0 8px 22px -14px #04365166}
+.warna .utama .panel{border:0;border-radius:18px;box-shadow:var(--bayang-kartu)}
+.warna .utama .panel:is(.rapat,.kartu-luar):not(.matriks){background:none;box-shadow:none;overflow:visible}
+.warna .utama .kartu-luar>.kepala-bagian{padding:0 0 10px}
+.warna .utama .gulir:has(>.kartu-ponsel){overflow:visible;max-height:none}
+.warna .utama .kepala{padding:0;border:0}
+.warna .kepala .sembunyi-hp{display:none}
+.warna .utama .btn-primary:not([hidden]){background:var(--g-biru);border:0;color:#fff}
+
+/* kartu ringkasan berwarna menurut arti */
+.warna .utama .ringkas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;background:none;border:0}
+.warna .utama .ringkas>*{position:relative;overflow:hidden;gap:4px;padding:14px;border-radius:18px;box-shadow:var(--bayang-kartu)}
+.warna .utama .ringkas>[class^=k-][class]{background:var(--g);color:#fff}
+.warna .utama .ringkas>[class^=k-][class] *{color:#fff}
+.warna .utama .ringkas>[class^=k-]::after{content:"";position:absolute;right:-22px;top:-22px;width:76px;height:76px;border-radius:50%;background:#ffffff1f}
+.warna .ringkas>.k-biru{--g:var(--g-biru)}.warna .ringkas>.k-merah{--g:var(--g-merah)}.warna .ringkas>.k-hijau{--g:var(--g-hijau)}.warna .ringkas>.k-jingga{--g:var(--g-jingga)}.warna .ringkas>.k-ungu{--g:var(--g-ungu)}
+.warna .utama .ringkas span{display:flex;align-items:center;gap:6px;font-size:.875rem;font-weight:700}
+.warna .utama .ringkas span>.ikon{display:inline-block}
+.warna .utama .ringkas strong{font-size:1.75rem}
+.warna .utama .ringkas small{font-size:.8125rem}
+
+/* kartu tingkat peringatan */
+.warna .utama .tiga:has(>.tingkat){gap:10px;overflow:visible;background:none;border:0}
+.warna .utama .tiga>.tingkat{padding:14px 16px;border:0;border-radius:18px;background:var(--g);box-shadow:var(--bayang-kartu);--a:#ffffff59;--b:#ffffff59;--c:#ffffff59}
+.warna .utama .tiga>.tingkat,.warna .utama .tiga>.tingkat *{color:#fff}
+.warna .utama .tiga>.tingkat.Siaga{--g:var(--g-merah);--a:#fff;--b:#fff;--c:#fff}
+.warna .utama .tiga>.tingkat.Waspada{--g:var(--g-jingga);--a:#fff;--b:#fff}
+.warna .utama .tiga>.tingkat.Aman{--g:var(--g-hijau);--a:#fff}
+.warna .utama .tiga>.tingkat strong{font-size:2.25rem}
+
+/* tab saring */
+.warna .utama #tab .btn{margin:0;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--primer);font-weight:700}
+.warna .utama #tab .btn[data-kat=Siaga]{color:var(--bahaya-teks);--g:var(--g-merah)}
+.warna .utama #tab .btn[data-kat=Waspada]{color:var(--waspada-teks);--g:var(--g-jingga)}
+.warna .utama #tab .btn[data-kat=Aman]{color:var(--sukses-teks);--g:var(--g-hijau)}
+.warna .utama #tab .btn[data-kat=Dipantau]{color:#4C43AE;--g:var(--g-ungu)}
+.warna .utama #tab .btn[aria-pressed=true]{background:var(--g,var(--g-biru));color:#fff}
+
+/* kartu komoditas */
+.warna .utama .lencana{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--w) 15%,#fff);color:var(--wt);font-size:.8125rem;font-weight:700}
+.warna .utama #kartu{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.warna .utama #kartu article:not([hidden]){gap:10px 12px;padding:14px;border:0;border-left:5px solid var(--w,var(--garis-sedang));border-radius:16px;background:#fff;box-shadow:var(--bayang-kartu)}
+.warna .utama #kartu article>a{font-size:1rem;font-weight:700}
+.warna .utama #kartu article>b{font-size:1.375rem;color:var(--primer)}
+.warna .utama .kartu-ponsel tbody tr{--k:#9BB8C9;margin:0 0 10px;padding:14px;border:0;border-left:5px solid var(--k);border-radius:16px;background:#fff;box-shadow:var(--bayang-kartu)}
+.warna .utama .kartu-ponsel tbody tr:has(.merah){--k:var(--bahaya)}
+.warna .utama .kartu-ponsel tbody tr:has(.hijau){--k:var(--sukses)}
+.warna .utama .kartu-ponsel tbody tr:has(.Aman){--k:var(--sukses)}
+.warna .utama .kartu-ponsel tbody tr:has(.Waspada){--k:var(--waspada)}
+.warna .utama .kartu-ponsel tbody tr:has(.Siaga){--k:var(--bahaya)}
+.warna .utama .kartu-ponsel td{font-size:.95rem;font-weight:700}
+.warna .utama .kartu-ponsel td::before{font-size:.75rem;font-weight:600}
+.warna .utama .kartu-ponsel td:first-child{padding-bottom:8px;border-bottom:1px solid var(--garis);font-size:1rem}
+.warna .utama .kartu-ponsel td[data-l=Persentase]:is(.merah,.hijau){justify-self:end;width:fit-content;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,#fff)!important}
+.warna .utama .kartu-ponsel td[data-l=Persentase]::before{display:none}
+
+/* analisis */
+.warna .utama .fokus.kilas{display:block;padding:18px;border:0;border-radius:18px;background:var(--g-biru);box-shadow:var(--bayang-kartu)}
+.warna .utama .kilas :is(h2,.kilas-periode){color:#fff}
+.warna .utama .kilas :is(.kilas-angka>span,.kilas-sorot>p){padding:8px 12px;border-radius:12px;background:#fff}
+.warna .utama .kilas .kilas-angka{gap:8px;margin:12px 0}
+.warna .utama .kilas .kilas-sorot{gap:8px;margin:0;padding:0;border:0}
+.warna .utama .tiga .baris-daftar{margin-top:8px;padding:6px 12px;border:0;border-radius:12px;background:#F2F6FA}
+.warna .utama .tiga>section:nth-child(1) h2{color:var(--bahaya-teks)}
+.warna .utama .tiga>section:nth-child(2) h2{color:var(--sukses-teks)}
+.warna .utama .tiga>section:nth-child(3) h2{color:#4C43AE}
+}
